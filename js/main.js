@@ -1,262 +1,195 @@
-// Strict mode for better error catching and security
 'use strict';
 
-// Sanitize input function
-function sanitizeInput(input) {
-    const div = document.createElement('div');
-    div.textContent = input;
-    return div.innerHTML;
-}
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Mobile navigation toggle with error handling
+/* ---------------------------------------------------------
+   Mobile navigation (accessible: real <button>, aria-expanded)
+   --------------------------------------------------------- */
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
 
+function closeMobileMenu() {
+  hamburger.setAttribute('aria-expanded', 'false');
+  navMenu.classList.remove('is-open');
+}
+
 if (hamburger && navMenu) {
-    hamburger.addEventListener('click', () => {
-        try {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        } catch (error) {
-            console.error('Navigation toggle error:', error);
-        }
-    });
+  hamburger.addEventListener('click', () => {
+    const isOpen = navMenu.classList.toggle('is-open');
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+  });
 
-    // Close mobile menu when clicking on a link
-    document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
-        try {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-        } catch (error) {
-            console.error('Menu close error:', error);
-        }
-    }));
+  document.querySelectorAll('.nav-link').forEach((link) => {
+    link.addEventListener('click', closeMobileMenu);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu.classList.contains('is-open')) {
+      closeMobileMenu();
+      hamburger.focus();
+    }
+  });
 }
 
-// Smooth scrolling with enhanced security
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        try {
-            e.preventDefault();
-            const targetId = this.getAttribute('href').slice(1);
-            if (!targetId) return;
-            
-            const target = document.getElementById(targetId);
-            if (target) {
-                const offsetTop = target.offsetTop - 70;
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
-        } catch (error) {
-            console.error('Smooth scroll error:', error);
-        }
+/* ---------------------------------------------------------
+   Smooth scroll for in-page anchors, offset for fixed header
+   --------------------------------------------------------- */
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener('click', (e) => {
+    const targetId = anchor.getAttribute('href').slice(1);
+    if (!targetId) return;
+
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    e.preventDefault();
+    const header = document.querySelector('.header');
+    const offset = (header ? header.offsetHeight : 0) + 16;
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+
+    window.scrollTo({
+      top,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
     });
+  });
 });
 
-// Contact form handling with security measures
-const form = document.querySelector('.contact-form');
-if (form) {
-    form.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        try {
-            // Get and sanitize form data
-            const formData = new FormData(this);
-            const name = sanitizeInput(formData.get('name'));
-            const email = sanitizeInput(formData.get('email'));
-            const subject = sanitizeInput(formData.get('subject'));
-            const message = sanitizeInput(formData.get('message'));
-            
-            // Input validation
-            if (!name || !email || !subject || !message) {
-                alert('Please fill in all fields.');
-                return;
-            }
-            
-            // Email validation with strict regex
-            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-            if (!emailRegex.test(email)) {
-                alert('Please enter a valid email address.');
-                return;
-            }
-            
-            const submitBtn = this.querySelector('.submit-btn');
-            const originalText = submitBtn.textContent;
-            
-            submitBtn.textContent = 'Sending...';
-            submitBtn.disabled = true;
-            
-            // Simulated form submission with timeout for demo
-            await new Promise(resolve => setTimeout(resolve, 1500));
-            alert(`Thank you ${name}! Your message has been received. I'll get back to you at ${email} soon.`);
-            this.reset();
-            
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
-            
-        } catch (error) {
-            console.error('Form submission error:', error);
-            alert('An error occurred. Please try again later.');
-        }
-    });
-}
+/* ---------------------------------------------------------
+   Active nav-link highlighting while scrolling
+   --------------------------------------------------------- */
+const sections = document.querySelectorAll('main section[id]');
+const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
 
-// Animate elements on scroll
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, observerOptions);
-
-// Observe elements for animation
-document.addEventListener('DOMContentLoaded', () => {
-    const animateElements = document.querySelectorAll('.skill-card, .project-card, .about-content');
-    
-    animateElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
-});
-
-// Add typing effect to hero text
-function typeWriter(element, text, speed = 100) {
-    if (!element || typeof text !== 'string') return;
-    
-    let i = 0;
-    element.innerHTML = '';
-    
-    function type() {
-        try {
-            if (i < text.length) {
-                element.innerHTML += sanitizeInput(text.charAt(i));
-                i++;
-                setTimeout(type, speed);
-            }
-        } catch (error) {
-            console.error('Typing effect error:', error);
-        }
-    }
-    type();
-}
-
-// Initialize typing effect when page loads
-window.addEventListener('load', () => {
-    try {
-        const heroTitle = document.querySelector('.hero-text h1');
-        const heroSubtitle = document.querySelector('.hero-text p');
-        const heroDescription = document.querySelector('.hero-description p');
-        
-        if (heroTitle && heroSubtitle && heroDescription) {
-            const titleText = heroTitle.textContent;
-            const subtitleText = heroSubtitle.textContent;
-            const descriptionText = heroDescription.textContent;
-            
-            typeWriter(heroTitle, titleText, 80);
-            
-            setTimeout(() => {
-                typeWriter(heroSubtitle, subtitleText, 60);
-            }, titleText.length * 80 + 500);
-            
-            setTimeout(() => {
-                typeWriter(heroDescription, descriptionText, 40);
-            }, (titleText.length * 80) + (subtitleText.length * 60) + 1000);
-        }
-    } catch (error) {
-        console.error('Typing initialization error:', error);
-    }
-});
-
-// Add click-to-contact functionality for contact items
-document.addEventListener('DOMContentLoaded', () => {
-    // Make email clickable
-    const emailItems = document.querySelectorAll('.contact-item');
-    emailItems.forEach(item => {
-        const text = item.querySelector('span').textContent;
-        if (text.includes('@')) {
-            item.style.cursor = 'pointer';
-            item.addEventListener('click', () => {
-                window.location.href = `mailto:${text}`;
-            });
-        }
-        if (text.includes('+92') && text.includes('WhatsApp')) {
-            item.style.cursor = 'pointer';
-            item.addEventListener('click', () => {
-                const phone = text.replace('WhatsApp: ', '').replace(/\s+/g, '');
-                window.open(`https://wa.me/${phone.replace('+', '')}`, '_blank');
-            });
-        }
-    });
-});
-
-// Add scroll-to-top button
-const scrollToTopBtn = document.createElement('button');
-scrollToTopBtn.innerHTML = '↑';
-scrollToTopBtn.setAttribute('aria-label', 'Scroll to top');
-scrollToTopBtn.classList.add('scroll-to-top');
-scrollToTopBtn.style.cssText = `
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 50px;
-    height: 50px;
-    background: #007bff;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    font-size: 20px;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-    z-index: 1000;
-`;
-
-document.body.appendChild(scrollToTopBtn);
-
-// Show/hide scroll to top button with throttling
-let scrollTimeout;
-window.addEventListener('scroll', () => {
-    if (scrollTimeout) {
-        window.cancelAnimationFrame(scrollTimeout);
-    }
-    
-    scrollTimeout = window.requestAnimationFrame(() => {
-        try {
-            if (window.pageYOffset > 300) {
-                scrollToTopBtn.style.opacity = '1';
-                scrollToTopBtn.style.visibility = 'visible';
-            } else {
-                scrollToTopBtn.style.opacity = '0';
-                scrollToTopBtn.style.visibility = 'hidden';
-            }
-        } catch (error) {
-            console.error('Scroll button visibility error:', error);
-        }
-    });
-});
-
-// Scroll to top with smooth behavior
-scrollToTopBtn.addEventListener('click', () => {
-    try {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
+if (sections.length && navLinks.length && 'IntersectionObserver' in window) {
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.getAttribute('href') === `#${entry.target.id}`);
         });
-    } catch (error) {
-        console.error('Scroll to top error:', error);
-        // Fallback for older browsers
-        window.scrollTo(0, 0);
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' }
+  );
+
+  sections.forEach((section) => navObserver.observe(section));
+}
+
+/* ---------------------------------------------------------
+   Scroll-reveal animation — progressive enhancement only.
+   Content is fully visible by default (see .reveal in CSS);
+   we only opt into the hidden/animate-in state once we know
+   IntersectionObserver exists, so a script failure never
+   leaves content invisible.
+   --------------------------------------------------------- */
+if ('IntersectionObserver' in window && !prefersReducedMotion) {
+  document.body.classList.add('js-reveal');
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
+  );
+
+  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+}
+
+/* ---------------------------------------------------------
+   Contact form — progressive enhancement over a working
+   plain-HTML POST to formsubmit.co (action attribute).
+   JS upgrades it to an AJAX submission with inline feedback;
+   if fetch fails or JS never loads, the native form submit
+   still works.
+   --------------------------------------------------------- */
+const form = document.getElementById('contact-form');
+const statusBox = document.getElementById('form-status');
+
+const STATUS_ICON = { success: 'icon-check-circle', error: 'icon-alert' };
+
+function setStatus(state, message) {
+  const iconId = STATUS_ICON[state];
+  statusBox.innerHTML = `${iconId ? `<svg class="icon" aria-hidden="true"><use href="images/icons.svg#${iconId}"></use></svg>` : ''}<span></span>`;
+  statusBox.querySelector('span').textContent = message;
+  statusBox.dataset.state = state;
+  statusBox.classList.add('is-visible');
+}
+
+if (form && statusBox && window.fetch) {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const submitBtn = form.querySelector('.submit-btn');
+    const emailField = form.querySelector('#cf-email');
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!form.checkValidity() || !emailPattern.test(emailField.value)) {
+      form.reportValidity();
+      return;
     }
+
+    const originalLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    statusBox.classList.remove('is-visible');
+
+    try {
+      const ajaxAction = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+      const response = await fetch(ajaxAction, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+
+      if (!response.ok) throw new Error('Request failed');
+
+      setStatus('success', "Thanks — your message is on its way. I'll get back to you soon.");
+      form.reset();
+    } catch (error) {
+      console.error('Contact form submission error:', error);
+      setStatus('error', "Something went wrong sending that. Please email me directly at azharalidayo10@gmail.com.");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
+  });
+}
+
+/* ---------------------------------------------------------
+   Scroll-to-top button
+   --------------------------------------------------------- */
+const scrollTopBtn = document.createElement('button');
+scrollTopBtn.type = 'button';
+scrollTopBtn.className = 'scroll-top-btn';
+scrollTopBtn.setAttribute('aria-label', 'Scroll to top');
+scrollTopBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-chevron-up"></use></svg>';
+document.body.appendChild(scrollTopBtn);
+
+let scrollTicking = false;
+window.addEventListener('scroll', () => {
+  if (scrollTicking) return;
+  scrollTicking = true;
+
+  window.requestAnimationFrame(() => {
+    scrollTopBtn.classList.toggle('is-visible', window.scrollY > 400);
+    scrollTicking = false;
+  });
 });
+
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+});
+
+/* ---------------------------------------------------------
+   Footer year
+   --------------------------------------------------------- */
+const footerYear = document.getElementById('footer-year');
+if (footerYear) {
+  footerYear.textContent = String(new Date().getFullYear());
+}

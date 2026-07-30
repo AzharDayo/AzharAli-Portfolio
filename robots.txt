@@ -2,12 +2,5 @@
 User-agent: *
 Allow: /
 
-# Point to sitemap
-Sitemap: https://azhardayo.github.io/AzharAli-Portfolio/sitemap.xml
-
-# Security file locations
-Allow: /.well-known/security.txt
-Allow: /google91c017841c27e224.html
-
-# Optimize crawling
-Crawl-delay: 1
+# Sitemap
+Sitemap: https://azharalidayo.me/sitemap.xml

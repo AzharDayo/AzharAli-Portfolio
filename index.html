@@ -1,375 +1,594 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-Frame-Options" content="DENY">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdnjs.cloudflare.com;">
-    <title>Azhar Ali - Software Developer Portfolio</title>
-    <!-- Updated: Force GitHub Pages refresh -->
-    <link rel="icon" type="image/jpeg" href="images/logo.jpg">
-    <link rel="shortcut icon" type="image/jpeg" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="stylesheet" href="css/style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" 
-          rel="stylesheet" 
-          integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" 
-          crossorigin="anonymous">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="color-scheme" content="light">
+
+  <title>Azhar Ali — Software Developer | C++, Java, Python &amp; Mobile Apps</title>
+  <meta name="description" content="Portfolio of Azhar Ali, a software developer specializing in C++, Java, Python and cross-platform mobile app development, with a strong foundation in data structures and algorithms.">
+  <link rel="canonical" href="https://azharalidayo.me/">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Azhar Ali">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Azhar Ali — Software Developer">
+  <meta property="og:title" content="Azhar Ali — Software Developer | C++, Java, Python &amp; Mobile Apps">
+  <meta property="og:description" content="Software developer specializing in C++, Java, Python and cross-platform mobile app development, with a strong foundation in data structures and algorithms.">
+  <meta property="og:url" content="https://azharalidayo.me/">
+  <meta property="og:image" content="https://azharalidayo.me/images/profile-placeholder.jpg">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Azhar Ali — Software Developer">
+  <meta name="twitter:description" content="C++, Java, Python &amp; cross-platform mobile app development.">
+  <meta name="twitter:image" content="https://azharalidayo.me/images/profile-placeholder.jpg">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!--
+    Content-Security-Policy:
+    - No third-party origins: icons are self-hosted (images/icons.svg), fonts are
+      the OS system font stack, so script-src / style-src / font-src need only 'self'.
+    - connect-src + form-action allow formsubmit.co, the contact-form backend.
+    - frame-ancestors 'none' is the modern, meta-compatible replacement for the
+      X-Frame-Options header (X-Frame-Options/X-Content-Type-Options are NOT
+      honored via <meta> by any current browser, so they were removed rather
+      than kept as non-functional theater).
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests;">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Azhar Ali",
+    "url": "https://azharalidayo.me/",
+    "jobTitle": "Software Developer",
+    "image": "https://azharalidayo.me/images/profile-placeholder.jpg",
+    "email": "mailto:azharalidayo10@gmail.com",
+    "knowsLanguage": ["English", "Urdu", "Sindhi"],
+    "knowsAbout": ["C++", "Java", "Python", "Mobile App Development", "Data Structures and Algorithms"],
+    "sameAs": [
+      "https://github.com/AzharDayo",
+      "https://www.linkedin.com/in/azhar-ali-994242330"
+    ]
+  }
+  </script>
 </head>
 <body>
-    <!-- Header with dark background -->
-    <header class="header">
-        <nav class="nav">
-            <div class="nav-container">
-                <div class="logo">
-                    <img src="images/logo.jpg" alt="Azhar Ali Logo" class="logo-img">
-                    <h2>Azhar Ali</h2>
-                </div>
-                <ul class="nav-menu">
-                    <li><a href="#home" class="nav-link">Home</a></li>
-                    <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#skills" class="nav-link">Skills</a></li>
-                    <li><a href="#projects" class="nav-link">Projects</a></li>
-                    <li><a href="#experience" class="nav-link">Experience</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
-                </ul>
-                <div class="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-        </nav>
-    </header>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    <!-- Hero Section with background image -->
+  <header class="header">
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-container">
+        <a href="#home" class="logo">
+          <img src="images/logo.jpg" alt="" class="logo-img" width="34" height="34">
+          <span class="logo-name">Azhar Ali</span>
+        </a>
+
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#contact" class="nav-link nav-cta btn btn-primary btn-sm">Contact</a></li>
+        </ul>
+
+        <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
     <section id="home" class="hero">
+      <div class="hero-inner">
         <div class="hero-content">
-            <div class="hero-text">
-                <h1>Hi, I'm Azhar Ali</h1>
-                <p>Software Developer & Mobile App Specialist</p>
-                <div class="hero-description">
-                    <p>Passionate about creating innovative solutions with C++, Java, Python & Mobile Technologies</p>
-                </div>
-                <a href="#about" class="cta-button">Learn More</a>
+          <p class="hero-kicker"><span class="dot" aria-hidden="true"></span> Available for new opportunities</p>
+
+          <h1 class="hero-title">
+            Azhar Ali —
+            <span class="highlight">Software Developer &amp; Mobile App Specialist</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            I build reliable, well-structured applications in C++, Java, and Python — from desktop
+            tools and games to cross-platform mobile apps — backed by a strong foundation in data
+            structures, algorithms, and clean software design.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+
+          <dl class="hero-stats">
+            <div>
+              <dt class="hero-stat-value">5+</dt>
+              <dd class="hero-stat-label">Projects Built</dd>
             </div>
+            <div>
+              <dt class="hero-stat-value">3</dt>
+              <dd class="hero-stat-label">Core Languages</dd>
+            </div>
+            <div>
+              <dt class="hero-stat-value">3</dt>
+              <dd class="hero-stat-label">Languages Spoken</dd>
+            </div>
+          </dl>
         </div>
+      </div>
     </section>
 
-    <!-- About Section -->
+    <!-- ============ ABOUT ============ -->
     <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-image">
-                    <img src="images/profile-placeholder.jpg" alt="Azhar Ali Profile Picture" class="profile-img">
-                </div>
-                <div class="about-text">
-                    <p>I'm a dedicated software developer with extensive experience in multiple programming languages including C++, Java, and Python. I specialize in creating robust desktop applications, mobile apps, and web solutions.</p>
-                    <p>With a strong foundation in Data Structures and Algorithms, I excel at problem-solving and delivering client-focused solutions. My freelancing experience has honed my skills in client handling, project delivery, and cross-platform development.</p>
-                    
-                    <div class="languages">
-                        <h4>Languages I Speak:</h4>
-                        <div class="language-tags">
-                            <span class="language-tag">English</span>
-                            <span class="language-tag">Urdu</span>
-                            <span class="language-tag">Sindhi</span>
-                        </div>
-                    </div>
-                    
-                    <div class="social-links">
-                        <a href="mailto:azharalidayo10@gmail.com" class="social-link" title="Email"><i class="fas fa-envelope"></i></a>
-                        <a href="https://wa.me/923133610655" class="social-link" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                        <a href="https://www.linkedin.com/in/azhar-ali-994242330" class="social-link" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://github.com/AzharDayo" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-portrait reveal">
+            <picture>
+              <source srcset="images/profile-placeholder.webp" type="image/webp">
+              <img src="images/profile-placeholder.jpg" alt="Portrait of Azhar Ali" width="512" height="512" loading="lazy">
+            </picture>
+          </div>
+
+          <div class="about-text reveal">
+            <p class="section-eyebrow">About Me</p>
+            <h2 class="section-title section-title--left">A developer who values clarity over cleverness</h2>
+
+            <p>
+              I'm a software developer focused on building robust, well-tested applications across
+              desktop, mobile, and web. My core languages are C++, Java, and Python, and I have
+              hands-on experience with x86 assembly — which shapes how I think about performance and
+              what's actually happening beneath a framework.
+            </p>
+            <p>
+              My foundation in data structures and algorithms drives how I approach problems: breaking
+              them down, reasoning about complexity, and choosing the right structure before writing a
+              line of code. Freelance client work has sharpened a second skill set — turning ambiguous
+              requirements into working software, communicating clearly, and delivering on time.
+            </p>
+
+            <div class="about-meta">
+              <div class="about-meta-item">
+                <p class="about-meta-label">Focus</p>
+                <p class="about-meta-value">Software Development</p>
+              </div>
+              <div class="about-meta-item">
+                <p class="about-meta-label">Core Stack</p>
+                <p class="about-meta-value">C++ · Java · Python</p>
+              </div>
+              <div class="about-meta-item">
+                <p class="about-meta-label">Based in</p>
+                <p class="about-meta-value">Pakistan</p>
+              </div>
+              <div class="about-meta-item">
+                <p class="about-meta-label">Availability</p>
+                <p class="about-meta-value">Remote-friendly</p>
+              </div>
             </div>
+
+            <div class="languages">
+              <p class="about-meta-label about-meta-label--section">Languages I speak</p>
+              <div class="tag-group">
+                <span class="tag">English</span>
+                <span class="tag">Urdu</span>
+                <span class="tag">Sindhi</span>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a href="mailto:azharalidayo10@gmail.com" class="social-link" aria-label="Email Azhar Ali">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-envelope"></use></svg>
+              </a>
+              <a href="https://wa.me/923133610655" class="social-link" aria-label="Message Azhar Ali on WhatsApp" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-whatsapp"></use></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/azhar-ali-994242330" class="social-link" aria-label="Azhar Ali on LinkedIn" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-linkedin"></use></svg>
+              </a>
+              <a href="https://github.com/AzharDayo" class="social-link" aria-label="Azhar Ali on GitHub" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-github"></use></svg>
+              </a>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Skills Section with updated categories -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Skills & Expertise</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3>Programming Languages</h3>
-                    <p>C++, Java, Python, x86 Assembly Language</p>
-                    <div class="skill-tags">
-                        <span>C++</span>
-                        <span>Java</span>
-                        <span>Python</span>
-                    </div>
-                </div>
-                
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-mobile-alt"></i>
-                    </div>
-                    <h3>Mobile App Development</h3>
-                    <p>Cross-platform Development, UI/UX Design, App Deployment, Performance Optimization</p>
-                    <div class="skill-tags">
-                        <span>Cross-Platform</span>
-                        <span>UI/UX</span>
-                        <span>Deployment</span>
-                    </div>
-                </div>
-                
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-globe"></i>
-                    </div>
-                    <h3>Web Development</h3>
-                    <p>HTML, CSS, JavaScript, Responsive Design, Client-Focused Web Solutions</p>
-                    <div class="skill-tags">
-                        <span>HTML/CSS</span>
-                        <span>JavaScript</span>
-                        <span>Responsive</span>
-                    </div>
-                </div>
-                
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h3>Core CS & Tools</h3>
-                    <p>Data Structures & Algorithms, Problem-Solving, Kali Linux, Debugging</p>
-                    <div class="skill-tags">
-                        <span>DSA</span>
-                        <span>Problem-Solving</span>
-                        <span>Linux</span>
-                    </div>
-                </div>
-                
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <h3>Soft Skills</h3>
-                    <p>Teamwork, Communication, Client Handling, Project Delivery</p>
-                    <div class="skill-tags">
-                        <span>Teamwork</span>
-                        <span>Communication</span>
-                        <span>Client Relations</span>
-                    </div>
-                </div>
-            </div>
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="skills section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Skills</p>
+          <h2 class="section-title">What I work with</h2>
+          <p class="section-subtitle">A practical toolkit built through coursework, freelance projects, and independent study.</p>
         </div>
+
+        <div class="skills-grid">
+          <div class="skill-card card reveal">
+            <div class="skill-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-code"></use></svg></div>
+            <h3>Programming Languages</h3>
+            <p>C++, Java, Python, and x86 Assembly — comfortable moving between high-level application code and low-level, performance-critical logic.</p>
+            <div class="tag-group">
+              <span class="tag tag-brand">C++</span>
+              <span class="tag tag-brand">Java</span>
+              <span class="tag tag-brand">Python</span>
+            </div>
+          </div>
+
+          <div class="skill-card card reveal">
+            <div class="skill-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-mobile"></use></svg></div>
+            <h3>Mobile App Development</h3>
+            <p>Cross-platform app development with an emphasis on usable interfaces, deployment, and runtime performance.</p>
+            <div class="tag-group">
+              <span class="tag tag-brand">Cross-Platform</span>
+              <span class="tag tag-brand">UI/UX</span>
+              <span class="tag tag-brand">Deployment</span>
+            </div>
+          </div>
+
+          <div class="skill-card card reveal">
+            <div class="skill-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-globe"></use></svg></div>
+            <h3>Web Development</h3>
+            <p>HTML, CSS, and JavaScript fundamentals — building responsive, accessible interfaces like this one.</p>
+            <div class="tag-group">
+              <span class="tag tag-brand">HTML/CSS</span>
+              <span class="tag tag-brand">JavaScript</span>
+              <span class="tag tag-brand">Responsive</span>
+            </div>
+          </div>
+
+          <div class="skill-card card reveal">
+            <div class="skill-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-brain"></use></svg></div>
+            <h3>Core CS &amp; Tools</h3>
+            <p>Data structures and algorithms, systematic debugging, and a Linux-first workflow (Kali Linux) for development and testing.</p>
+            <div class="tag-group">
+              <span class="tag tag-brand">DSA</span>
+              <span class="tag tag-brand">Debugging</span>
+              <span class="tag tag-brand">Linux</span>
+            </div>
+          </div>
+
+          <div class="skill-card card reveal">
+            <div class="skill-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-users"></use></svg></div>
+            <h3>Collaboration</h3>
+            <p>Freelance client work has built practical strength in requirements gathering, clear communication, and dependable delivery.</p>
+            <div class="tag-group">
+              <span class="tag tag-brand">Client Relations</span>
+              <span class="tag tag-brand">Teamwork</span>
+              <span class="tag tag-brand">Delivery</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Projects Section with your specific projects -->
+    <!-- ============ PROJECTS ============ -->
     <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">My Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/project1-placeholder.jpg" alt="Snake Game">
-                        <div class="project-overlay">
-                            <h4>Snake Game</h4>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Snake Game</h3>
-                        <p>Classic Snake game implementation with smooth gameplay mechanics, score tracking, and progressive difficulty levels.</p>
-                        <div class="project-tech">
-                            <span>Java</span>
-                            <span>Game Development</span>
-                            <span>OOP</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/project2-placeholder.jpg" alt="Chess Game">
-                        <div class="project-overlay">
-                            <h4>Chess Game</h4>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Chess Game</h3>
-                        <p>Full-featured chess game with complete rule implementation, move validation, and intuitive user interface.</p>
-                        <div class="project-tech">
-                            <span>Java</span>
-                            <span>GUI Development</span>
-                            <span>Logic Design</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/project3-placeholder.jpg" alt="Currency Converter">
-                        <div class="project-overlay">
-                            <h4>Currency Converter</h4>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Currency Converter</h3>
-                        <p>Real-time currency conversion application with multiple currency support and live exchange rates.</p>
-                        <div class="project-tech">
-                            <span>C++</span>
-                            <span>API Integration</span>
-                            <span>Data Processing</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/jobportal.jpg" alt="Job Portal App">
-                        <div class="project-overlay">
-                            <h4>Job Portal App</h4>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Job Portal Application</h3>
-                        <p>Comprehensive job portal with user registration, job posting, application tracking, and employer-candidate matching.</p>
-                        <div class="project-tech">
-                            <span>Mobile Development</span>
-                            <span>Database</span>
-                            <span>UI/UX</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/Instant-Messaging.jpg" alt="Instant Messaging App">
-                        <div class="project-overlay">
-                            <h4>Messaging App</h4>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Instant Messaging App</h3>
-                        <p>Real-time messaging application with multimedia support, group chats, and secure communication features.</p>
-                        <div class="project-tech">
-                            <span>Real-time</span>
-                            <span>Mobile App</span>
-                            <span>Socket Programming</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Projects</p>
+          <h2 class="section-title">Selected work</h2>
+          <p class="section-subtitle">A mix of desktop applications, games, and mobile app concepts built to sharpen specific skills.</p>
         </div>
+
+        <div class="projects-grid">
+
+          <article class="project-card card reveal">
+            <div class="project-media">
+              <picture>
+                <source srcset="images/project1-placeholder.webp" type="image/webp">
+                <img src="images/project1-placeholder.jpg" alt="Snake Game gameplay screen" width="900" height="253" loading="lazy">
+              </picture>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Snake Game</h3>
+              <p class="project-desc">A classic Snake implementation in Java, built to practice game-loop design and object-oriented structure.</p>
+              <ul class="project-highlights">
+                <li>Custom game loop with progressive difficulty scaling</li>
+                <li>Collision detection and live score tracking</li>
+              </ul>
+              <div class="project-tech tag-group">
+                <span class="tag">Java</span>
+                <span class="tag">OOP</span>
+                <span class="tag">Game Dev</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/AzharDayo" class="btn btn-outline btn-sm" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-github"></use></svg> View on GitHub
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="images/icons.svg#icon-external-link"></use></svg>
+                  <span class="sr-only"> (opens in new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card card reveal">
+            <div class="project-media">
+              <picture>
+                <source srcset="images/project2-placeholder.webp" type="image/webp">
+                <img src="images/project2-placeholder.jpg" alt="Chess Game board interface" width="900" height="562" loading="lazy">
+              </picture>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Chess Game</h3>
+              <p class="project-desc">A full-rules chess implementation in Java with a graphical interface and complete move validation.</p>
+              <ul class="project-highlights">
+                <li>Legal-move validation, including check and checkmate detection</li>
+                <li>Turn-based GUI built without a game engine dependency</li>
+              </ul>
+              <div class="project-tech tag-group">
+                <span class="tag">Java</span>
+                <span class="tag">GUI</span>
+                <span class="tag">Logic Design</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/AzharDayo" class="btn btn-outline btn-sm" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-github"></use></svg> View on GitHub
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="images/icons.svg#icon-external-link"></use></svg>
+                  <span class="sr-only"> (opens in new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card card reveal">
+            <div class="project-media">
+              <picture>
+                <source srcset="images/project3-placeholder.webp" type="image/webp">
+                <img src="images/project3-placeholder.jpg" alt="Currency Converter application interface" width="900" height="675" loading="lazy">
+              </picture>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Currency Converter</h3>
+              <p class="project-desc">A C++ application that converts between multiple currencies using live exchange-rate data.</p>
+              <ul class="project-highlights">
+                <li>External API integration for real-time exchange rates</li>
+                <li>Input validation and structured error handling</li>
+              </ul>
+              <div class="project-tech tag-group">
+                <span class="tag">C++</span>
+                <span class="tag">API Integration</span>
+                <span class="tag">Data Processing</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/AzharDayo" class="btn btn-outline btn-sm" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-github"></use></svg> View on GitHub
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="images/icons.svg#icon-external-link"></use></svg>
+                  <span class="sr-only"> (opens in new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card card reveal">
+            <div class="project-media">
+              <picture>
+                <source srcset="images/jobportal.webp" type="image/webp">
+                <img src="images/jobportal.jpg" alt="Job Portal application interface" width="434" height="441" loading="lazy">
+              </picture>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Job Portal Application</h3>
+              <p class="project-desc">A job-matching platform concept covering registration, job posting, and application tracking for both candidates and employers.</p>
+              <ul class="project-highlights">
+                <li>Separate candidate and employer flows</li>
+                <li>Structured data model for postings and applications</li>
+              </ul>
+              <div class="project-tech tag-group">
+                <span class="tag">Mobile Dev</span>
+                <span class="tag">Database</span>
+                <span class="tag">UI/UX</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/AzharDayo" class="btn btn-outline btn-sm" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-github"></use></svg> View on GitHub
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="images/icons.svg#icon-external-link"></use></svg>
+                  <span class="sr-only"> (opens in new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card card reveal">
+            <div class="project-media">
+              <picture>
+                <source srcset="images/Instant-Messaging.webp" type="image/webp">
+                <img src="images/Instant-Messaging.jpg" alt="Instant Messaging application interface" width="697" height="441" loading="lazy">
+              </picture>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Instant Messaging App</h3>
+              <p class="project-desc">A real-time messaging application supporting multimedia messages and group conversations.</p>
+              <ul class="project-highlights">
+                <li>Socket-based real-time message delivery</li>
+                <li>Group chat and multimedia message support</li>
+              </ul>
+              <div class="project-tech tag-group">
+                <span class="tag">Real-time</span>
+                <span class="tag">Mobile App</span>
+                <span class="tag">Sockets</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/AzharDayo" class="btn btn-outline btn-sm" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-github"></use></svg> View on GitHub
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="images/icons.svg#icon-external-link"></use></svg>
+                  <span class="sr-only"> (opens in new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <h2 class="section-title">Experience</h2>
-            <div class="experience-content">
-                <div class="experience-item">
-                    <div class="experience-icon">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <div class="experience-details">
-                        <h3>Freelance Software Developer</h3>
-                        <p class="experience-period">Multiple Years</p>
-                        <p>Specialized in mobile app development and desktop applications. Successfully delivered numerous projects with focus on client satisfaction and quality code delivery.</p>
-                        <ul>
-                            <li>Mobile app development across multiple platforms</li>
-                            <li>Client handling and project management</li>
-                            <li>Custom software solutions</li>
-                            <li>Debugging and performance optimization</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="experience-item">
-                    <div class="experience-icon">
-                        <i class="fas fa-mobile-alt"></i>
-                    </div>
-                    <div class="experience-details">
-                        <h3>Mobile App Development Specialist</h3>
-                        <p class="experience-period">Ongoing</p>
-                        <p>Focused on creating user-friendly mobile applications with emphasis on cross-platform compatibility and performance optimization.</p>
-                        <ul>
-                            <li>Cross-platform app development</li>
-                            <li>UI/UX design implementation</li>
-                            <li>App deployment and maintenance</li>
-                            <li>Performance testing and optimization</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="experience section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Experience</p>
+          <h2 class="section-title">Where I've worked</h2>
         </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-laptop-code"></use></svg></div>
+            <div class="timeline-card card">
+              <h3>Freelance Software Developer</h3>
+              <span class="timeline-period">Ongoing</span>
+              <p>Delivering desktop and mobile applications for independent clients, from initial requirements through final delivery.</p>
+              <ul>
+                <li>Mobile app development across multiple platforms</li>
+                <li>Direct client communication and project management</li>
+                <li>Custom software solutions built to client specifications</li>
+                <li>Debugging and performance optimization</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-mobile"></use></svg></div>
+            <div class="timeline-card card">
+              <h3>Mobile App Development</h3>
+              <span class="timeline-period">Ongoing</span>
+              <p>Independent focus on cross-platform mobile development, prioritizing usability and performance.</p>
+              <ul>
+                <li>Cross-platform app development</li>
+                <li>UI/UX implementation</li>
+                <li>App deployment and maintenance</li>
+                <li>Performance testing and optimization</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Contact Section with your specific contact info -->
+    <!-- ============ CONTACT ============ -->
     <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Contact Me</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Get In Touch</h3>
-                    <p>I'm always open to discussing new opportunities, interesting projects, and collaborations. Feel free to reach out!</p>
-                    
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <span>azharalidayo10@gmail.com</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <span>+92 313 3610 655</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-whatsapp"></i>
-                        <span>WhatsApp: +92 313 3610 655</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-globe"></i>
-                        <span>Available for Remote Work</span>
-                    </div>
-                    
-                    <div class="contact-languages">
-                        <h4>I communicate in:</h4>
-                        <div class="language-list">
-                            <span><i class="fas fa-language"></i> English</span>
-                            <span><i class="fas fa-language"></i> Urdu</span>
-                            <span><i class="fas fa-language"></i> Sindhi</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <form class="contact-form">
-                    <div class="form-group">
-                        <input type="text" name="name" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" name="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" name="subject" placeholder="Subject" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">Send Message</button>
-                </form>
-            </div>
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Contact</p>
+          <h2 class="section-title">Let's work together</h2>
+          <p class="section-subtitle">Have a project in mind or an opportunity to discuss? I'd like to hear about it.</p>
         </div>
+
+        <div class="contact-grid">
+          <div class="contact-intro">
+            <p>I'm always open to discussing new opportunities, interesting projects, and collaborations. The fastest way to reach me is email or WhatsApp.</p>
+
+            <div class="contact-list">
+              <a href="mailto:azharalidayo10@gmail.com" class="contact-list-item">
+                <span class="contact-list-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-envelope"></use></svg></span>
+                <span>
+                  <span class="contact-list-label">Email</span>
+                  azharalidayo10@gmail.com
+                </span>
+              </a>
+              <a href="tel:+923133610655" class="contact-list-item">
+                <span class="contact-list-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-phone"></use></svg></span>
+                <span>
+                  <span class="contact-list-label">Phone</span>
+                  +92 313 3610 655
+                </span>
+              </a>
+              <a href="https://wa.me/923133610655" class="contact-list-item" target="_blank" rel="noopener">
+                <span class="contact-list-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-whatsapp"></use></svg></span>
+                <span>
+                  <span class="contact-list-label">WhatsApp</span>
+                  +92 313 3610 655
+                </span>
+              </a>
+              <span class="contact-list-item">
+                <span class="contact-list-icon"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-globe"></use></svg></span>
+                <span>
+                  <span class="contact-list-label">Availability</span>
+                  Remote work, worldwide
+                </span>
+              </span>
+            </div>
+
+            <p class="about-meta-label about-meta-label--section">I communicate in</p>
+            <div class="tag-group">
+              <span class="tag"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-language"></use></svg> English</span>
+              <span class="tag"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-language"></use></svg> Urdu</span>
+              <span class="tag"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-language"></use></svg> Sindhi</span>
+            </div>
+          </div>
+
+          <form class="contact-form card" id="contact-form" action="https://formsubmit.co/azharalidayo10@gmail.com" method="POST" novalidate>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cf-name">Your name</label>
+                <input type="text" id="cf-name" name="name" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label for="cf-email">Your email</label>
+                <input type="email" id="cf-email" name="email" autocomplete="email" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cf-subject">Subject</label>
+              <input type="text" id="cf-subject" name="subject" required>
+            </div>
+
+            <div class="form-group">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" rows="5" required></textarea>
+            </div>
+
+            <!-- Honeypot: hidden from real users, catches basic bots. formsubmit.co ignores this field name for delivery. -->
+            <div class="form-honeypot" aria-hidden="true">
+              <label for="cf-company">Company</label>
+              <input type="text" id="cf-company" name="_honey" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="_subject" value="New message from azharalidayo.me">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+
+            <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+          </form>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Made by AZHAR ALI. All rights reserved.</p>
-            <div class="footer-social">
-                <a href="mailto:azharalidayo10@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
-                <a href="https://wa.me/923133610655" class="social-link"><i class="fab fa-whatsapp"></i></a>
-                <a href="https://www.linkedin.com/in/azhar-ali-994242330" class="social-link"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/AzharDayo" class="social-link"><i class="fab fa-github"></i></a>
-            </div>
-        </div>
-    </footer>
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-copy">&copy; <span id="footer-year">2026</span> Azhar Ali. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="mailto:azharalidayo10@gmail.com" class="social-link" aria-label="Email Azhar Ali">
+          <svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-envelope"></use></svg>
+        </a>
+        <a href="https://wa.me/923133610655" class="social-link" aria-label="Message Azhar Ali on WhatsApp" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-whatsapp"></use></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/azhar-ali-994242330" class="social-link" aria-label="Azhar Ali on LinkedIn" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-linkedin"></use></svg>
+        </a>
+        <a href="https://github.com/AzharDayo" class="social-link" aria-label="Azhar Ali on GitHub" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-github"></use></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
 
-    <script src="js/main.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

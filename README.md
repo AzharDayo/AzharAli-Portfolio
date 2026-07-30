@@ -1,131 +1,83 @@
-# Azhar Ali - Software Developer Portfolio
+# Azhar Ali — Software Developer Portfolio
 
-## Overview
-A modern, responsive portfolio website showcasing my skills as a Software Developer and Mobile App Specialist. Built with clean HTML5, CSS3, and JavaScript.
+A single-page portfolio built with semantic HTML5, a token-driven CSS design system, and vanilla
+JavaScript — no framework, no build step, no external UI dependencies.
 
-## 🚀 Live Website Links
-🌐 **Click here to view my portfolio:** 
-- **Live Website**: [https://azhardayo.github.io/AzharAli-Portfolio/](https://azhardayo.github.io/AzharAli-Portfolio/)
-- **Standalone Version**: [https://azhardayo.github.io/AzharAli-Portfolio/portfolio-standalone.html](https://azhardayo.github.io/AzharAli-Portfolio/portfolio-standalone.html)
-- **GitHub Repository**: [https://github.com/AzharDayo/AzharAli-Portfolio](https://github.com/AzharDayo/AzharAli-Portfolio)
+## Live site
 
-## 📁 Project Structure
+- **Production**: [https://azharalidayo.me](https://azharalidayo.me)
+- **GitHub Pages fallback**: [https://azhardayo.github.io/AzharAli-Portfolio/](https://azhardayo.github.io/AzharAli-Portfolio/)
+- **Repository**: [https://github.com/AzharDayo/AzharAli-Portfolio](https://github.com/AzharDayo/AzharAli-Portfolio)
+
+## Project structure
+
 ```
-azhar-ali-portfolio/
-├── index.html                 # Main portfolio (modular structure)
-├── portfolio-standalone.html  # Self-contained portfolio version
-├── README.md                  # Project documentation
+.
+├── index.html            # The site (single canonical page)
+├── CNAME                 # GitHub Pages custom domain: azharalidayo.me
+├── robots.txt
+├── sitemap.xml
+├── .well-known/
+│   └── security.txt
 ├── css/
-│   └── style.css             # Main stylesheet with responsive design
+│   └── style.css         # Design tokens + all component styles
 ├── js/
-│   └── main.js              # Interactive functionality and animations
+│   └── main.js            # Nav, scroll-reveal, contact form, scroll-to-top
 └── images/
-    ├── back.jpg             # Hero background image
-    ├── logo.jpg             # Brand logo
-    ├── profile-placeholder.jpg  # Profile image
-    ├── project1-placeholder.jpg # Snake game placeholder
-    ├── project2-placeholder.jpg # Chess game placeholder
-    ├── project3-placeholder.jpg # Currency converter placeholder
-    ├── jobportal.jpg        # Job portal app screenshot
-    └── Instant-Messaging.jpg   # Messaging app screenshot
+    ├── icons.svg          # Self-hosted icon sprite (Font Awesome Free, CC BY 4.0)
+    ├── *.jpg / *.webp     # Content images (WebP + JPEG fallback pairs)
+    ├── favicon-16.png / favicon-32.png / apple-touch-icon.png
 ```
 
-## 🛠️ Technologies Used
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
-- **Styling**: Custom CSS with Flexbox and Grid
-- **Icons**: Font Awesome 6.0 & Emoji Icons
-- **Design**: Responsive, Mobile-First Approach
+## Design system
 
-## ✨ Features
-- **Responsive Design** - Works on all devices
-- **Interactive Navigation** - Smooth scrolling and active states
-- **Dynamic Animations** - Scroll-triggered animations
-- **Typing Effect** - Animated hero text
-- **Contact Integration** - Direct email and WhatsApp links
-- **Mobile Menu** - Hamburger navigation for mobile
-- **Scroll to Top** - Convenient navigation button
-- **Dual Versions** - Modular and standalone versions available
+All colors, spacing, typography, radii, shadows, motion durations, and z-index values are defined
+as CSS custom properties in `:root` at the top of `css/style.css`. Components (`.btn`, `.tag`,
+`.card`, timeline, form, etc.) are built from those tokens rather than hardcoded values, so the
+whole site's look can be adjusted from one place.
 
-## 🎨 Sections
-1. **Hero** - Introduction with animated text and background image
-2. **About** - Personal background and multilingual capabilities
-3. **Skills** - Technical expertise with visual cards
-4. **Projects** - Portfolio of completed projects with screenshots
-5. **Contact** - Multiple contact methods and social links
+## Technical decisions worth knowing
 
-## 📱 Featured Projects
-- **Snake Game** - Java-based classic game implementation
-- **Chess Game** - Full-featured chess with complete rules
-- **Currency Converter** - Real-time currency conversion tool
-- **Job Portal App** - Comprehensive job matching platform
-- **Instant Messaging App** - Real-time communication platform
+- **No icon CDN.** Icons are a self-hosted SVG sprite (`images/icons.svg`) referenced via
+  `<use href="images/icons.svg#icon-name">`, sourced from Font Awesome Free (CC BY 4.0). This
+  removes a third-party render-blocking stylesheet entirely.
+- **No hero photo.** The hero background is a CSS mesh gradient + grid pattern, not a stock image —
+  faster to load and avoids a generic "template" look.
+- **Images ship as WebP with JPEG fallback** via `<picture>`, resized to their actual display size.
+- **Content Security Policy** is scoped to `'self'` for scripts/styles/fonts, with `formsubmit.co`
+  explicitly allow-listed for the contact form and `frame-ancestors 'none'` in place of the
+  meta-tag-incompatible `X-Frame-Options` header.
+- **Contact form** posts to [formsubmit.co](https://formsubmit.co) — a plain HTML `POST` (works
+  with JavaScript disabled) progressively enhanced with a `fetch` call for inline success/error
+  feedback without a page reload.
+- **Scroll-reveal animations** are progressive enhancement only: all content is visible by default
+  in CSS, and JS opts into the hidden/animate-in state only after confirming
+  `IntersectionObserver` support — so a blocked or failed script never hides content.
+- **`prefers-reduced-motion`** disables all transitions/animations and smooth scrolling site-wide.
 
-## 📞 Contact Information
-- **Email**: azharalidayo10@gmail.com
-- **WhatsApp**: +92 313 3610 655
-- **LinkedIn**: [azhar-ali-994242330](https://www.linkedin.com/in/azhar-ali-994242330)
-- **GitHub**: [AzharDayo](https://github.com/AzharDayo)
+## Local development
 
-## 🌐 Languages Supported
-- English
-- Urdu (اردو)
-- Sindhi (سنڌي)
+No build step or dependencies. Serve the folder with any static file server, e.g.:
 
-## 🚀 Getting Started
+```bash
+python3 -m http.server 8000
+```
 
-### Option 1: Quick Start (Standalone Version)
-1. Open `portfolio-standalone.html` directly in your browser
-2. All styles and scripts are embedded - no server needed
+Then open `http://localhost:8000`.
 
-### Option 2: Local Development Server
-1. Clone the repository
-2. Navigate to project directory:
-   ```bash
-   cd azhar-ali-portfolio
-   ```
-3. Start a local server:
-   ```bash
-   python3 -m http.server 8000
-   ```
-4. Open browser to `http://localhost:8000`
+## Outstanding follow-ups
 
-### Option 3: Direct File Access
-- Open `index.html` in your browser for the modular version
-- All assets are properly linked and organized
+A few sections use safe placeholders rather than fabricated details and should be updated with
+real information:
 
-## 📂 File Organization
-- **HTML**: Both modular (`index.html`) and standalone (`portfolio-standalone.html`) versions
-- **CSS**: Centralized styling in `css/style.css` for modular version
-- **JavaScript**: Interactive functionality in `js/main.js` for modular version
-- **Images**: All media assets properly organized in `images/` folder
-- **Executable**: Both HTML files are executable and ready to run
+- **Project links** currently point to the general GitHub profile (`github.com/AzharDayo`) rather
+  than per-project repositories — swap each `project-links` anchor in `index.html` for the exact
+  repo (and live demo, if any) once available.
+- **Resume/CV download** was intentionally left out rather than linking a file that doesn't exist —
+  add a `resume.pdf` and a download button once ready.
+- **Formsubmit.co activation**: the first real submission to a new address triggers a one-time
+  confirmation email that must be clicked before messages start forwarding.
 
-## 🔧 Customization
-- **Modular Version**: Edit `index.html`, `css/style.css`, and `js/main.js` separately
-- **Standalone Version**: Edit `portfolio-standalone.html` for all-in-one changes
-- **Content**: Update contact information, project details, and skills
-- **Images**: Replace placeholder images with actual project screenshots
-- **Styling**: Modify colors, fonts, and layout in respective CSS sections
+## License
 
-## 🎯 File Usage
-- **Use `index.html`** for development and when you want modular file structure
-- **Use `portfolio-standalone.html`** for quick deployment, sharing, or when you need a single file
-- Both versions are fully functional and responsive
-
-## 📝 Version History
-- **v3.1** - Added standalone version, improved mobile responsiveness, enhanced project showcase
-- **v3.0** - Clean professional structure, organized assets, streamlined codebase
-- **v2.0** - Organized structure, removed project links, updated contact info
-- **v1.0** - Initial portfolio release
-
-## 📄 License
-© 2025 Made by AZHAR ALI. All rights reserved.
-
----
-*Built with passion for clean code and great user experience* ✨
-
-## 🚀 Deployment Options
-- **GitHub Pages**: Host the repository for free web hosting
-- **Local Server**: Use Python's built-in server for local development
-- **Direct Browser**: Open HTML files directly in any modern browser
-- **Web Hosting**: Upload to any web hosting service
+© 2026 Azhar Ali. All rights reserved.
