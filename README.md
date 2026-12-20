@@ -1,83 +1,40 @@
-# Azhar Ali — Software Developer Portfolio
+# Azhar Ali · Along the Indus
 
-A single-page portfolio built with semantic HTML5, a token-driven CSS design system, and vanilla
-JavaScript — no framework, no build step, no external UI dependencies.
+Eight static HTML pages tell the story of my work in software, AI and security. Open the menu for the chapter index, guided tour, motion settings and page diagnostics. The slash key opens a local command navigator with English, Urdu and Sindhi controls. The sun switches the scene to morning.
 
-## Live site
+## Running and editing
 
-- **Production**: [https://azharalidayo.me](https://azharalidayo.me)
-- **GitHub Pages fallback**: [https://azhardayo.github.io/AzharAli-Portfolio/](https://azhardayo.github.io/AzharAli-Portfolio/)
-- **Repository**: [https://github.com/AzharDayo/AzharAli-Portfolio](https://github.com/AzharDayo/AzharAli-Portfolio)
+Run `python3 -m http.server 8000` at the repository root and open [the homepage](http://localhost:8000). Hosting needs only static files. There are no runtime packages or CDN dependencies.
 
-## Project structure
+To change the copy, edit the modules under `src/` and run `node src/build.mjs` with Node 18 or later. Commit the regenerated pages and sitemap with the sources. CSS and client JS are served as written.
 
-```
-.
-├── index.html            # The site (single canonical page)
-├── CNAME                 # GitHub Pages custom domain: azharalidayo.me
-├── robots.txt
-├── sitemap.xml
-├── .well-known/
-│   └── security.txt
-├── css/
-│   └── style.css         # Design tokens + all component styles
-├── js/
-│   └── main.js            # Nav, scroll-reveal, contact form, scroll-to-top
-└── images/
-    ├── icons.svg          # Self-hosted icon sprite (Font Awesome Free, CC BY 4.0)
-    ├── *.jpg / *.webp     # Content images (WebP + JPEG fallback pairs)
-    ├── favicon-16.png / favicon-32.png / apple-touch-icon.png
-```
+| File | Role |
+| --- | --- |
+| src/build.mjs | Metadata, navigation, dialogs, footer and sitemap |
+| src/chapters.mjs | Chapter order and the Home, About and Contact pages |
+| src/work.mjs | Projects, Academic Work, Skills and Security Lab |
+| src/background.mjs | Degree and CGPA on arrival, visible education, experience, skills, awards and training |
+| src/desk.mjs | Illustrated project index and hotspot destinations |
+| src/demos.mjs | Project simulations, board and chess pieces |
+| src/experience.mjs | Timeline, training, verification links and awards |
+| src/crossing.mjs | Train adapted from the GitHub profile banner |
+| js/preferences.js and js/main.js | Theme, reduced motion, navigation and site tools |
+| js/sky.js | Camera projection, star field and the interactive skill globe |
+| js/plan.js | On-demand orthographic model and camera, wall movement and floor areas |
+| css/studio.css | Demo layouts and interactive controls |
+| js/exhibits.js | Project demonstrations, defensive timeline and contact form |
+| assets/documents/Resume(CV).pdf | Public one-page résumé assembled for this site |
 
-## Design system
+## Checks
 
-All colors, spacing, typography, radii, shadows, motion durations, and z-index values are defined
-as CSS custom properties in `:root` at the top of `css/style.css`. Components (`.btn`, `.tag`,
-`.card`, timeline, form, etc.) are built from those tokens rather than hardcoded values, so the
-whole site's look can be adjusted from one place.
+Run `node tests/links.mjs` to verify local destinations, anchors, static asset references and metadata. To run the browser checks, serve the repository as above and visit `/tests/check.html`. The page runs 12 widths against each of the eight pages. It simulates both provider outcomes in a local frame. It never calls the mail provider. The visual comparison tool lives at `/tests/review.html?w=390&h=844&pages=0,4,2`.
 
-## Technical decisions worth knowing
+## Content and deployment
 
-- **No icon CDN.** Icons are a self-hosted SVG sprite (`images/icons.svg`) referenced via
-  `<use href="images/icons.svg#icon-name">`, sourced from Font Awesome Free (CC BY 4.0). This
-  removes a third-party render-blocking stylesheet entirely.
-- **No hero photo.** The hero background is a CSS mesh gradient + grid pattern, not a stock image —
-  faster to load and avoids a generic "template" look.
-- **Images ship as WebP with JPEG fallback** via `<picture>`, resized to their actual display size.
-- **Content Security Policy** is scoped to `'self'` for scripts/styles/fonts, with `formsubmit.co`
-  explicitly allow-listed for the contact form and `frame-ancestors 'none'` in place of the
-  meta-tag-incompatible `X-Frame-Options` header.
-- **Contact form** posts to [formsubmit.co](https://formsubmit.co) — a plain HTML `POST` (works
-  with JavaScript disabled) progressively enhanced with a `fetch` call for inline success/error
-  feedback without a page reload.
-- **Scroll-reveal animations** are progressive enhancement only: all content is visible by default
-  in CSS, and JS opts into the hidden/animate-in state only after confirming
-  `IntersectionObserver` support — so a blocked or failed script never hides content.
-- **`prefers-reduced-motion`** disables all transitions/animations and smooth scrolling site-wide.
+The five public page names remain index, projects, skills, security-lab and contact. About, academic and experience have their own URLs. The former single-page links from GitHub redirect to their chapters. The portfolio uses the public content of azharalidayo.me and the AzharDayo GitHub profile. The project examples are small interactive explanations. The chess puzzle is a single endgame position. The pruning comparison is a mathematical model. The interactive desk, furnished cutaway and multilingual site navigator are portfolio adaptations. The original shell project accepts Urdu. The OSCAR example replays fixed logic locally and never runs code from visitor input. The security timeline replays fictional events, entirely on-device.
 
-## Local development
+The artwork depicts imaginary views of Sukkur. The portrait and icon sprite come from the portfolio repository. The fonts are local subsets of Fraunces, Poppins DM Mono and Noto Naskh Arabic. Their OFL files are under fonts/. The icon sprite includes its Font Awesome license notice.
 
-No build step or dependencies. Serve the folder with any static file server, e.g.:
+The production domain is [azharalidayo.me](https://azharalidayo.me/). Verify the active hosting project, publishing branch and root before releasing, since the website observed during the redesign differed from the original GitHub branches. Preserve the CNAME and any provider verification files. If using a separate public directory, copy the eight HTML files, css, js, images, fonts, assets, .well-known, robots.txt and sitemap.xml. Exclude tests and src.
 
-```bash
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-## Outstanding follow-ups
-
-A few sections use safe placeholders rather than fabricated details and should be updated with
-real information:
-
-- **Project links** currently point to the general GitHub profile (`github.com/AzharDayo`) rather
-  than per-project repositories — swap each `project-links` anchor in `index.html` for the exact
-  repo (and live demo, if any) once available.
-- **Resume/CV download** was intentionally left out rather than linking a file that doesn't exist —
-  add a `resume.pdf` and a download button once ready.
-- **Formsubmit.co activation**: the first real submission to a new address triggers a one-time
-  confirmation email that must be clicked before messages start forwarding.
-
-## License
-
-© 2026 Azhar Ali. All rights reserved.
+The contact form sends to the existing FormSubmit address on explicit submission. Delivery depends on the owner having activated forwarding. Assignment of a success state requires a positive response from the provider. The optional Base64 view only changes a local preview.

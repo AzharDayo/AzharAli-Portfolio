@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-sky="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Lab · Azhar Ali</title>
+  <meta name="description" content="Step through a simulated login timeline to see rate limiting, progressive delays, logging and account lockout in action.">
+  <meta name="author" content="Azhar Ali">
+  <meta name="theme-color" content="#061b22">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
+  <link rel="canonical" href="https://azharalidayo.me/security-lab.html">
+  <link rel="icon" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta property="og:title" content="Security Lab · Azhar Ali">
+  <meta property="og:description" content="Step through a simulated login timeline to see rate limiting, progressive delays, logging and account lockout in action.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://azharalidayo.me/security-lab.html">
+  <meta property="og:image" content="https://azharalidayo.me/images/indus-night.webp">
+  <meta property="og:image:alt" content="A train crosses the Indus at Sukkur by moonlight.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://azharalidayo.me/security-lab.html","name":"Security Lab · Azhar Ali","description":"Step through a simulated login timeline to see rate limiting, progressive delays, logging and account lockout in action.","mainEntity":{"@type":"Person","name":"Azhar Ali","url":"https://azharalidayo.me/","jobTitle":"Software Developer","knowsLanguage":["English","Urdu","Sindhi"],"email":"mailto:azharalidayo10@gmail.com","sameAs":["https://github.com/AzharDayo","https://www.linkedin.com/in/azhar-ali-994242330"],"image":"https://azharalidayo.me/images/profile-placeholder.jpg"}}</script>
+  <link rel="preload" href="fonts/fraunces.woff" as="font" type="font/woff" crossorigin>
+  <script src="js/preferences.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chapters.css">
+
+  <script src="js/main.js" defer></script>
+
+
+  <script src="js/exhibits.js" defer></script>
+</head>
+<body class="page-security-lab" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="brand" href="index.html" aria-label="Azhar Ali home"><svg viewBox="0 0 58 44" width="53" height="42" aria-hidden="true">
+  <path d="M6 36 23 6l14 30h-7l-8-19-10 19Zm26-13 8-14 14 27h-7l-8-17-5 9Z" fill="currentColor"/>
+  <path d="M2 34Q23 33 48 8" fill="none" stroke="var(--accent)" stroke-width="2.3"/><circle cx="50" cy="6" r="3" fill="var(--accent)"/></svg></a>
+    <nav class="primary" aria-label="Main"><a href="index.html">Home</a>
+<a href="about.html">About</a><a class="education-link" href="index.html#education">Education</a><a href="projects.html">Projects</a>
+<a href="skills.html">Skills</a>
+<a href="contact.html">Contact</a></nav>
+    <div class="tools">
+      <a class="compact-link" href="projects.html">Projects</a>
+      <button class="theme js-only" data-theme aria-label="Switch to daylight" title="Switch to daylight">
+        <svg class="day-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2.5m0 17V23M1 12h2.5m17 0H23M4.2 4.2 6 6m12 12 1.8 1.8m0-15.6L18 6M6 18l-1.8 1.8"/></svg>
+        <svg class="night-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg>
+      </button>
+      <a class="menu-open" href="#chapters" data-menu>Menu <span aria-hidden="true"></span></a>
+    </div>
+    <span aria-hidden="true" class="distance"></span>
+  </header>
+  <main id="main">
+    <div class="wrap chapter-label"><a href="#chapters" data-menu>Chapter 06 / 08</a><span>Security Lab</span></div>
+    <section class="wrap opening"><h1>Security Lab</h1><p class="lead">What should a sign-in screen do when failed attempts keep coming? Step through a fictional event log and watch the defences respond.</p></section>
+<section class="wrap console-lab">
+  <div class="monitor">
+    <p class="micro">Local simulation · Sign-in policy</p>
+    <h2 id="policy" role="status">Ready</h2>
+    <div class="lab-events" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <dl class="counts"><div><dt>Failed</dt><dd id="failures">0</dd></div><div><dt>Limited</dt><dd id="limited">0</dd></div><div><dt>Elapsed</dt><dd id="elapsed">0s</dd></div></dl>
+    <div class="actions js-only"><button class="button" id="play">Play timeline</button><button class="button outline" id="step">Step</button><button class="under" id="restart">Reset</button></div>
+    <noscript>Five failures in ten seconds trigger a rate limit. Ten accepted failures lock the account.</noscript>
+  </div>
+  <div><div class="flex"><h3>Event log</h3><button id="empty" class="under js-only">Clear log</button></div>
+  <ol id="events" tabindex="0" aria-label="Simulated sign-in log"><li>Ready to replay 15 sample events.</li></ol>
+  <p class="small">No credentials, network requests or real accounts are involved. Each step represents one simulated second.</p></div>
+</section>
+<section class="wrap two-col section"><h2>Reading the signals</h2><div><p>This example counts up to five failures in a rolling ten-second window. Additional events in that window are rate limited. Once ten failures have been counted across windows, the account locks.</p><p>The log also shows the increasing delay a service could recommend after each failure. The playback speed stays constant so you can compare events.</p></div></section>
+<section class="wrap two-col section" id="layers"><h2>Attack surface by layer</h2><div><p>Here’s how I review a web application. The diagram groups the checks by layer, from the first screen through to service performance.</p>
+<div class="notes layers"><details open><summary>Interface</summary><p>Can someone recover from an error without losing their work? Does the message reveal private information?</p></details><details ><summary>Client logic</summary><p>Does the server repeat the important checks the browser makes?</p></details><details ><summary>API</summary><p>Does the service verify the caller’s permission for each requested record?</p></details><details ><summary>Security controls</summary><p>Are sign-in failures logged without recording passwords?</p></details><details ><summary>Performance</summary><p>What happens to the rest of the application when one operation gets busy?</p></details></div></div></section>
+  </main>
+  <footer class="wrap">
+    <div class="next"><div><p class="micro">Next chapter · 07</p>
+      <a href="experience.html">Experience</a></div><a class="to-top" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-chevron-up"></use></svg></a>
+    </div>
+    <div class="track" aria-hidden="true">
+  <svg class="train" width="195" height="18" viewBox="0 0 449 29">
+    <defs><g id="coach"><path fill="#111b33" d="M0 0h120v24H0z"/><path fill="#e4775b" d="M1 14h118v4H1z"/><path stroke="#ffdf9d" stroke-width="6" stroke-dasharray="9 4" d="M6 8h110"/><path stroke="#bcece9" d="M0 0h120"/><path stroke="#061226" stroke-width="6" d="M12 23h16m64 0h16"/></g></defs>
+    <g transform="translate(448 1) scale(-1 1)">
+<path d="M0 24L7 6L18 0H79V24Z" fill="#071924"/><path d="M7 10H79M3 16H78" stroke="#ffaf5e" stroke-width="3"/><path d="M19 5H39" stroke="#89f8e1" stroke-width="6"/>
+<circle cx="4" cy="17" r="3" fill="#fff9bd"/><use href="#coach" x="82"/><use href="#coach" x="205"/><use href="#coach" x="328"/></g>
+  </svg>
+</div>
+    <nav id="chapters" aria-label="Footer"><a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="projects.html">Projects</a>
+<a href="academic.html">Academic work</a>
+<a href="skills.html">Skills</a>
+<a href="security-lab.html" aria-current="page">Security Lab</a>
+<a href="experience.html">Experience</a>
+<a href="contact.html">Contact</a></nav>
+    <div class="foot"><span>© <span id="year">2026</span> Azhar Ali</span><a href="assets/documents/Resume%28CV%29.pdf" download>Download résumé</a><div class="social">
+  <a href="https://github.com/AzharDayo" aria-label="Azhar Ali on GitHub"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-github"></use></svg></a>
+  <a href="https://www.linkedin.com/in/azhar-ali-994242330" aria-label="Azhar Ali on LinkedIn"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-linkedin"></use></svg></a>
+  <a href="mailto:azharalidayo10@gmail.com" aria-label="Email Azhar Ali"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-envelope"></use></svg></a>
+</div></div>
+  </footer>
+  <dialog id="menu" aria-labelledby="menu-title">
+    <div class="toolbar"><h2 class="micro" id="menu-title">Eight chapters</h2><button class="close" type="button" aria-label="Close dialog" data-close>×</button></div>
+    <nav aria-label="All chapters" class="chapter-links"><a href="index.html"><span>01</span>Home</a>
+<a href="about.html"><span>02</span>About</a>
+<a href="projects.html"><span>03</span>Projects</a>
+<a href="academic.html"><span>04</span>Academic work</a>
+<a href="skills.html"><span>05</span>Skills</a>
+<a href="security-lab.html" aria-current="page"><span>06</span>Security Lab</a>
+<a href="experience.html"><span>07</span>Experience</a>
+<a href="contact.html"><span>08</span>Contact</a></nav>
+    <div class="flex"><a class="button outline" href="assets/documents/Resume%28CV%29.pdf" download>Download résumé</a><div class="social">
+  <a href="https://github.com/AzharDayo" aria-label="Azhar Ali on GitHub"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-github"></use></svg></a>
+  <a href="https://www.linkedin.com/in/azhar-ali-994242330" aria-label="Azhar Ali on LinkedIn"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-linkedin"></use></svg></a>
+  <a href="mailto:azharalidayo10@gmail.com" aria-label="Email Azhar Ali"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-envelope"></use></svg></a>
+</div></div>
+    <div class="preferences">
+  <button type="button" data-motion>Pause motion</button>
+  <button type="button" data-tour>Guided tour</button>
+  <button type="button" data-state>System state</button>
+  <button type="button" data-terminal>Terminal <kbd>/</kbd></button>
+</div>
+  </dialog>
+  <dialog id="terminal" aria-labelledby="term-title">
+    <div class="toolbar"><h2 class="micro" id="term-title">azhar@portfolio ~</h2><button class="close" type="button" aria-label="Close dialog" data-close>×</button></div>
+    <div class="languages" role="group" aria-label="Terminal language">
+      <button data-language="en" aria-pressed="true">English</button>
+      <button data-language="ur" lang="ur" dir="rtl" aria-pressed="false">اردو</button>
+      <button data-language="sd" lang="sd" dir="rtl" aria-pressed="false">سنڌي</button>
+    </div>
+    <div id="log" role="log" aria-label="Command history"></div>
+    <form id="command"><label for="cmd">azhar ~ $</label> <input id="cmd" dir="auto" aria-label="Terminal command" autocomplete="off" spellcheck="false" maxlength="80" autocapitalize="none" enterkeyhint="go"><button>Run</button></form>
+    <div class="shortcuts"><button data-cmd="help">help</button><button data-cmd="whoami">whoami</button><button data-cmd="projects">projects</button><button data-cmd="skills">skills</button><button data-cmd="contact">contact</button><button data-cmd="clear">clear</button></div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="toolbar"><h2 class="micro" id="guide-title">Guided tour</h2><button class="close" type="button" aria-label="Close dialog" data-close>×</button></div>
+    <div id="tour-copy" aria-live="polite"></div>
+    <div class="flex"><button class="button outline" id="prev-stop">Previous</button><button class="button" id="next-stop">Next</button></div>
+  </dialog>
+  <dialog id="state" aria-labelledby="state-title">
+    <div class="toolbar"><h2 class="micro" id="state-title">System state</h2><button class="close" type="button" aria-label="Close dialog" data-close>×</button></div>
+    <dl id="readings"></dl><p class="small">Local readings from this tab. Nothing here leaves your browser.</p>
+  </dialog>
+</body>
+</html>
