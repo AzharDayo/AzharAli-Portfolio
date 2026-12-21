@@ -1,0 +1,75 @@
+/* First-screen credentials. Keep the two facts together, even on narrow phones. */
+.degree-line{display:flex;gap:.85rem;align-items:flex-start;margin-top:1.38rem;color:var(--text);font-size:clamp(1rem,1.26vw,1.28rem);letter-spacing:-.02em;line-height:1.55}
+.degree-line .line{flex:none;width:1.6rem;height:1.6rem;color:var(--accent);margin-top:.04em}
+.degree-line p+p{margin-top:.32rem;font: .91em/1.6 var(--type);letter-spacing:0}
+.degree-line strong{font-family:Poppins,sans-serif;font-weight:700;color:var(--accent)}
+.degree-line p+p span{font: .93em/1.6 Poppins,sans-serif;margin-left:.34em}
+.intro .actions{margin-top:1.82rem}
+@media(max-width:915px){
+  .degree-line p:first-child span[aria-hidden]{display:none}
+  .degree-line p:first-child span:last-child{display:block}
+}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+  .degree-line{gap:.62rem;margin-top:.82rem;font-size:1rem}
+  .degree-line .line{width:1.38rem;height:1.38rem}
+  .degree-line p+p{font-size:.85rem}
+  .intro .actions{margin-top:1.32rem}
+}
+@media(max-width:365px){
+  .degree-line{gap:.42rem}
+  .degree-line p+p{font-size:.81rem}
+  .degree-line p+p span{margin-left:.1rem}
+}
+@media(min-width:916px) and (max-width:1070px){
+  .degree-line{font-size:.96rem}
+}
+
+/* Two parallel timelines borrow the station markers from the railway in the footer. */
+.background,.distinctions{padding-block:clamp(4rem,6.4vw,7rem);border-bottom:1px solid var(--edge)}
+.history-columns,.distinctions{display:grid;grid-template-columns:1fr 1fr;column-gap:8%;align-items:start}
+.history-columns>section,.strengths>*,.distinctions>section{min-width:0}
+.history-columns section:first-child{--line:var(--accent)}
+.history-columns section:last-child{--line:var(--warm)}
+.history-columns h2,.strengths h2,.distinctions h2{font-size:clamp(2.65rem,4vw,4rem)}
+.record-list{margin-top:2.1rem}
+.record-list article{position:relative;padding:0 0 1.8rem 1.85rem}
+.record-list article:last-child{padding-bottom:0}
+.record-list article:not(:last-child)::before{content:"";position:absolute;top:.67rem;bottom:-.67rem;left:5px;width:1px;background:var(--edge)}
+.record-list article::after{content:"";position:absolute;width:9px;height:9px;top:.32rem;left:0;transform:rotate(45deg);background:var(--paper);border:1px solid var(--line)}
+.record-list article:first-child::after{background:var(--line);box-shadow:0 0 0 4px color-mix(in srgb,var(--line) 12%,transparent)}
+.record-list .micro{color:var(--line);letter-spacing:.08em;font-size:.8rem}
+.record-list h3,.distinctions h3{font-size:clamp(1.6rem,2.05vw,2.1rem);line-height:1.14;letter-spacing:-.035em}
+.record-list h3{margin:.32rem 0 .45rem}
+.record-list p:not(.micro),.distinctions p,.strengths dd{font-size:clamp(.94rem,1.12vw,1.06rem);line-height:1.62}
+.record-list .result{margin-top:.48rem;color:var(--quiet);text-wrap:balance}
+.result strong{font-weight:400;color:var(--accent)}
+.strengths{display:grid;grid-template-columns:23% 1fr;gap:3%;border-top:1px solid var(--edge);padding-top:2.15rem;margin-top:3rem}
+.strengths dl{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 6%}
+.strengths dt{font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:var(--text);margin-bottom:.23rem}
+.profile-links{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 2.35rem;margin-top:2.35rem}
+.profile-links .under,.distinctions .under{min-height:2.6rem;display:inline-flex;align-items:center}
+.distinctions{border-top:1px solid var(--edge);border-bottom:none}
+.distinctions h2{font-size:clamp(2.32rem,3.5vw,3.5rem);margin-bottom:1.9rem}
+.distinctions h3{font-size:clamp(1.42rem,1.85vw,1.85rem);margin-bottom:.5rem}
+.distinctions article{margin:1.25rem 0}
+.distinctions article+article{padding-top:1.25rem;border-top:1px solid var(--edge)}
+.distinctions .under{margin-top:.25rem}
+@media(max-width:960px){
+  .history-columns,.distinctions{column-gap:5%}
+  .strengths{grid-template-columns:1fr;gap:1.55rem}
+  .strengths dl{gap:1.4rem 5%}
+}
+@media(max-width:700px){
+  .history-columns,.distinctions,.strengths dl{grid-template-columns:1fr}
+  .history-columns,.distinctions{row-gap:2.6rem}
+  .history-columns>section+section,.distinctions>section+section{border-top:1px solid var(--edge);padding-top:2.45rem}
+  .record-list{margin-top:1.75rem}
+  .record-list article{padding:0 0 1.55rem 1.45rem}
+  .record-list .micro{letter-spacing:.04em;font-size:.77rem}
+  .record-list h3{font-size:clamp(1.54rem,6.7vw,1.9rem)}
+  .strengths{margin-top:2.6rem;padding-top:2.45rem}
+  .strengths dl{gap:1.15rem}
+  .profile-links{font-size:.91rem;margin-top:1.65rem;gap:.5rem 1.4rem}
+  .distinctions article{margin-bottom:0}
+  .distinctions .under{margin-top:1.35rem}
+}

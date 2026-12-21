@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Local layout tests</title><style>body{margin:5px;background:#111;display:flex;flex-wrap:wrap;gap:6px} iframe{border:none;transform-origin:0 0}section{overflow:hidden}pre{background:#fff;font:15px monospace;color:#102322;white-space:pre-wrap}</style></head><body><script>
+const chapters=['index','about','projects','academic','skills','security-lab','experience','contact'];
+const url=new URL(location.href),w=Number(url.searchParams.get("w"))||390,h=Number(url.searchParams.get('h'))||840;
+const scale=Number(url.searchParams.get("s"))||1;
+const list=url.searchParams.has("pages")?url.searchParams.get("pages").split(',').map(Number):chapters.map((_,i)=>i);
+for(const i of list){
+ let section=document.createElement('section'),frame=document.createElement('iframe');
+ frame.src='../'+chapters[i]+'.html#'+((url.searchParams.get('anchors')||'').split(',')[document.querySelectorAll('iframe').length]||''); frame.width=w;frame.height=h;
+ frame.style.transform='scale('+scale+')';section.style.width=(w*scale)+'px';section.style.height=(h*scale)+'px';
+ section.append(frame);document.body.append(section);
+}
+</script></body></html>

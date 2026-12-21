@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-sky="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Azhar Ali</title>
+  <meta name="description" content="Try interactive demonstrations of OSCAR AI, job search, real-time messaging and a Java chess project by Azhar Ali.">
+  <meta name="author" content="Azhar Ali">
+  <meta name="theme-color" content="#061b22">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
+  <link rel="canonical" href="https://azharalidayo.me/projects.html">
+  <link rel="icon" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta property="og:title" content="Projects · Azhar Ali">
+  <meta property="og:description" content="Try interactive demonstrations of OSCAR AI, job search, real-time messaging and a Java chess project by Azhar Ali.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://azharalidayo.me/projects.html">
+  <meta property="og:image" content="https://azharalidayo.me/images/indus-night.webp">
+  <meta property="og:image:alt" content="A train crosses the Indus at Sukkur by moonlight.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://azharalidayo.me/projects.html","name":"Projects · Azhar Ali","description":"Try interactive demonstrations of OSCAR AI, job search, real-time messaging and a Java chess project by Azhar Ali.","mainEntity":{"@type":"Person","name":"Azhar Ali","url":"https://azharalidayo.me/","jobTitle":"Software Developer","knowsLanguage":["English","Urdu","Sindhi"],"email":"mailto:azharalidayo10@gmail.com","sameAs":["https://github.com/AzharDayo","https://www.linkedin.com/in/azhar-ali-994242330"],"image":"https://azharalidayo.me/images/profile-placeholder.jpg"}}</script>
+  <link rel="preload" href="fonts/fraunces.woff" as="font" type="font/woff" crossorigin>
+  <script src="js/preferences.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chapters.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <script src="js/main.js" defer></script>
+
+
+  <script src="js/exhibits.js" defer></script>
+</head>
+<body class="page-projects" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="brand" href="index.html" aria-label="Azhar Ali home"><svg viewBox="0 0 58 44" width="53" height="42" aria-hidden="true">
+  <path d="M6 36 23 6l14 30h-7l-8-19-10 19Zm26-13 8-14 14 27h-7l-8-17-5 9Z" fill="currentColor"/>
+  <path d="M2 34Q23 33 48 8" fill="none" stroke="var(--accent)" stroke-width="2.3"/><circle cx="50" cy="6" r="3" fill="var(--accent)"/></svg></a>
+    <nav class="primary" aria-label="Main"><a href="index.html">Home</a>
+<a href="about.html">About</a><a class="education-link" href="index.html#education">Education</a><a href="projects.html" aria-current="page">Projects</a>
+<a href="skills.html">Skills</a>
+<a href="contact.html">Contact</a></nav>
+    <div class="tools">
+      <a class="compact-link" href="contact.html">Contact</a>
+      <button class="theme js-only" data-theme aria-label="Switch to daylight" title="Switch to daylight">
+        <svg class="day-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2.5m0 17V23M1 12h2.5m17 0H23M4.2 4.2 6 6m12 12 1.8 1.8m0-15.6L18 6M6 18l-1.8 1.8"/></svg>
+        <svg class="night-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg>
+      </button>
+      <a class="menu-open" href="#chapters" data-menu>Menu <span aria-hidden="true"></span></a>
+    </div>
+    <span aria-hidden="true" class="distance"></span>
+  </header>
+  <main id="main">
+    <div class="wrap chapter-label"><a href="#chapters" data-menu>Chapter 03 / 08</a><span>Projects</span></div>
+    <section class="wrap opening"><h1>Selected work</h1>
+  <p class="lead">Try a repair in my coding assistant, follow a job application or find a mate in one.</p>
+  <nav class="inline-links" aria-label="Browse projects"><a href="#oscar">OSCAR AI</a><a href="#portal">Job Portal</a><a href="#messages">Messaging</a><a href="#chess">Chess</a><a href="#academic-projects">Coursework</a></nav></section>
+  <section class="wrap feature" id="oscar">
+    <div class="story-text"><p class="micro">Python · Linux · Local AI</p>
+    <h2>OSCAR AI</h2>
+    <p class="lead">My local coding assistant returned the same answer for an empty list and for two numbers that cancel each other out.</p></div>
+    <div class="bench editor">
+      <div class="editor-top"><i></i><i></i><i></i><span>average.py</span></div>
+      <div class="switch js-only"><button data-patch="0" aria-pressed="true">First patch</button><button data-patch="1" aria-pressed="false">Repair</button></div>
+      <pre id="patch">def average(values):
+    if sum(values):
+        return sum(values) / len(values)
+    return None</pre>
+      <table><caption>Offline demo replay</caption><thead><tr><th>Input</th><th>Result</th><th>Test</th></tr></thead>
+      <tbody id="tests"><tr><td>[]</td><td>None</td><td>Pass</td></tr><tr><td>[-5, 5]</td><td>None</td><td>Fail</td></tr><tr><td>[2, 4]</td><td>3.0</td><td>Pass</td></tr></tbody></table>
+      <p role="status" id="pass-count">2 of 3 tests passed</p>
+      <form id="test-average" class="js-only"><label for="numbers">Try your own list</label>
+      <div><input type="text" id="numbers" value="-7, 7" maxlength="90" autocomplete="off" spellcheck="false" aria-describedby="numbers-help"><button>Run</button></div>
+      <span id="numbers-help">Separate numbers with commas or leave the list empty.</span>
+      <output id="trial" for="numbers" role="status"></output></form>
+    </div>
+    <div class="story-tail"><p>I used scripted model responses and ran the tests in separate Linux workers. After one repair, all three cases passed. I kept both patches visible so I could review the change before saving a copy.</p>
+    <details><summary>Why the first patch failed</summary><p>The first version checked the sum. Both lists had a sum of zero. The repair checks whether the list itself is empty, then calculates its average.</p></details></div>
+  </section>
+  <section id="portal" class="wrap feature">
+   <div class="story-text"><p class="micro">React · Node.js · MongoDB · Socket.IO</p><h2>Job Portal System</h2><p class="lead">A candidate has applied. What can they see while the employer reads their application?</p></div>
+   <div class="bench portal"><div class="portal-top flex"><span>Job portal</span><span>Local demo</span></div>
+<div class="portal-body">
+  <div class="switch js-only" role="group" aria-label="View the demo as">
+    <button aria-pressed="true" data-flow="candidate">Candidate</button><button aria-pressed="false" data-flow="employer">Employer</button>
+  </div>
+  <div class="vacancy">
+    <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v14H3ZM8 7V3h8v4M3 11q9 6 18 0M12 13v3"/></svg>
+    <div><strong>Frontend developer</strong><p>Sample role · Remote</p></div>
+  </div>
+  <ol id="flow" aria-label="Application progress"><li>Open</li><li>Applied</li><li>Review</li><li>Shortlist</li></ol>
+  <p id="flow-status" role="status">The role is open. Apply with a sample profile.</p>
+  <div class="actions js-only"><button class="button" id="apply">Try applying</button><button class="under" id="start-again">Reset</button></div>
+  <noscript>After a candidate applies, the employer can review the application and shortlist the candidate.</noscript>
+</div></div>
+   <div class="story-tail"><p>I adapted an open-source portal, working on the interface and real-time updates. In this small reconstruction, switch roles to follow one application from submission to the shortlist.</p></div>
+  </section><section id="messages" class="wrap feature">
+   <div class="story-text"><p class="micro">React Native · Express · Socket.IO · MongoDB</p><h2>Instant Messaging</h2><p class="lead">“Yes, I can see it now.” That’s an odd way to start a conversation. The question is still on its way.</p></div>
+   <div class="bench messages"><div class="chat-preview">
+  <div class="chat-header"><span class="avatar" aria-hidden="true">A</span><div><strong>Project chat</strong><p>Sample conversation</p></div>
+    <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V18m5 2v-6m5 6V9m5 11V4"/></svg>
+  </div>
+  <div class="thread">
+    <p class="incoming" data-seq="1">Yes, I can see it now.<time>10:02</time></p>
+    <p class="outgoing" data-seq="0">Did the file arrive?<time>10:01</time></p>
+    <p class="outgoing" data-seq="2">Great. Check the last page.<time>10:03</time></p>
+    <p class="incoming" data-seq="3">Found the plans. Thanks!<time>10:04</time></p>
+  </div>
+  <div class="chat-footer"><p role="status" id="delivery">Arrival order · The reply came first.</p>
+  <button class="button js-only" id="order" aria-pressed="false">Sort by sent time</button></div>
+</div></div>
+   <div class="story-tail"><p>I worked on message ordering, delivery and usability in an open-source app with group chats and multimedia sharing. Switch the order here to see how the timestamps change the conversation.</p></div>
+  </section><section id="chess" class="wrap feature">
+   <div class="story-text"><p class="micro">Java · OOP · Minimax</p><h2>Chess in Java</h2><p class="lead">A move has to be legal before it can be clever. I built a turn-based board with move validation, check and checkmate detection.</p></div>
+   <div class="bench chess"><div class="match">
+  <div class="flex"><p class="micro">White to move</p><button class="under js-only" id="rewind">Reset board</button></div>
+  <h3>Mate in one</h3>
+  <p class="keyboard-note">Use the arrow keys to cycle through moves and Enter to play.</p><p id="instruction">Move the queen from g3 to a marked square.</p>
+  <div class="board-field">
+    <svg class="position" aria-hidden="true" viewBox="0 0 8 8">
+      <defs><pattern id="checks" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#edd9ae"/><path d="M1 0h1v1H1zM0 1h1v1H0z" fill="#885841"/></pattern></defs>
+      <rect width="8" height="8" fill="url(#checks)"/>
+      <g class="white-piece"><svg viewBox="0 0 48 48" x="5" y="2" width="1" height="1" id="white-king"><path d="M24 3v12m-5-8h10M12 31C3 18 10 12 17 16q4 2 7 8 3-6 7-8c7-4 14 2 5 15l-2 6H14Z"/><path d="M12 32q12-5 24 0m-23 4h22l4 6H9Z"/></svg><svg viewBox="0 0 48 48" x="6" y="5" width="1" height="1" id="queen"><path d="m7 14 11 8 6-14 6 14 11-8-6 18H13Z"/><circle cx="6" cy="12" r="3"/><circle cx="24" cy="7" r="3"/><circle cx="42" cy="12" r="3"/><path d="M13 31h22v5H13Zm0 5h22l4 6H9Z"/></svg></g>
+      <g class="black-piece"><svg viewBox="0 0 48 48" x="7" y="0" width="1" height="1" id="black-king"><path d="M24 3v12m-5-8h10M12 31C3 18 10 12 17 16q4 2 7 8 3-6 7-8c7-4 14 2 5 15l-2 6H14Z"/><path d="M12 32q12-5 24 0m-23 4h22l4 6H9Z"/></svg></g>
+    </svg>
+    <div class="chess-targets" role="group" aria-label="White king f6, queen g3. Black king h8. Use arrow keys to cycle through destinations. Press Enter to play.">
+    <button data-square="a3" class="js-only" aria-label="Queen to a3" aria-pressed="false"></button><button data-square="b3" class="js-only" aria-label="Queen to b3" aria-pressed="false"></button><button data-square="c3" class="js-only" aria-label="Queen to c3" aria-pressed="false"></button><button data-square="d3" class="js-only" aria-label="Queen to d3" aria-pressed="false"></button><button data-square="e3" class="js-only" aria-label="Queen to e3" aria-pressed="false"></button><button data-square="f3" class="js-only" aria-label="Queen to f3" aria-pressed="false"></button><button data-square="h3" class="js-only" aria-label="Queen to h3" aria-pressed="false"></button><button data-square="g1" class="js-only" aria-label="Queen to g1" aria-pressed="false"></button><button data-square="g2" class="js-only" aria-label="Queen to g2" aria-pressed="false"></button><button data-square="g4" class="js-only" aria-label="Queen to g4" aria-pressed="false"></button><button data-square="g5" class="js-only" aria-label="Queen to g5" aria-pressed="false"></button><button data-square="g6" class="js-only" aria-label="Queen to g6" aria-pressed="false"></button><button data-square="g7" class="js-only" aria-label="Queen to g7" aria-pressed="false"></button><button data-square="g8" class="js-only" aria-label="Queen to g8" aria-pressed="false"></button><button data-square="h2" class="js-only" aria-label="Queen to h2" aria-pressed="false"></button><button data-square="h4" class="js-only" aria-label="Queen to h4" aria-pressed="false"></button><button data-square="f2" class="js-only" aria-label="Queen to f2" aria-pressed="false"></button><button data-square="e1" class="js-only" aria-label="Queen to e1" aria-pressed="false"></button><button data-square="f4" class="js-only" aria-label="Queen to f4" aria-pressed="false"></button><button data-square="e5" class="js-only" aria-label="Queen to e5" aria-pressed="false"></button><button data-square="d6" class="js-only" aria-label="Queen to d6" aria-pressed="false"></button><button data-square="c7" class="js-only" aria-label="Queen to c7" aria-pressed="false"></button><button data-square="b8" class="js-only" aria-label="Queen to b8" aria-pressed="false"></button>
+    </div>
+    <div class="ranks" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+    <div class="files" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+  </div>
+  <p role="status" id="verdict">Find a check that leaves the king no escape.</p>
+  <details><summary>Give me a hint</summary><p>Use the white king on f6 to protect the queen as she moves next to the black king.</p></details>
+  <noscript>The solution is Qg7. The king on f6 protects the queen, which covers h8, g8 and h7.</noscript>
+</div></div>
+   <div class="story-tail"><p>I explored minimax with alpha–beta pruning for move selection. Try this one-move study to see how a single square separates stalemate from mate.</p><details class="search-tree"><summary>What does pruning save?</summary><p class="small">Move the sliders to compare the number of leaf positions in a uniform search tree.</p>
+ <div class="range-pair"><label for="factor">Branching factor <output id="factor-val">20</output><input type="range" min="2" max="30" value="20" id="factor"></label>
+ <label for="depth">Depth <output id="depth-val">4</output><input type="range" min="1" max="7" value="4" id="depth"></label></div>
+ <div class="meters" aria-live="polite"><p>Full search <output id="full">160,000</output></p><progress value="1" max="1" aria-label="Full search"></progress>
+ <p>Best-case pruning <output id="pruned">799</output></p><progress id="prune-bar" value="799" max="160000" aria-label="Best-case pruning"></progress></div>
+ <p class="small">This is the best case. In a real game the result depends on the position and the order of moves.</p></details></div>
+  </section>
+  <section class="wrap two-col section" id="more"><h2>More builds</h2><div class="notes">
+    <details><summary>Snake in Java</summary><p>I built the game loop, collision checks and live scoring, then increased the difficulty as play continued.</p></details>
+    <details><summary>E-commerce</summary><p>My React and Node.js app used MySQL and role-based access control so that each user could reach the relevant actions.</p></details>
+    <details><summary>Gemini chatbot</summary><p>I documented how the chatbot connects to the Gemini API.</p><a class="under" href="https://github.com/AzharDayo/Simple-Gemini-API-Chatbot">Read the source</a></details>
+    <details><summary>Search algorithms</summary><p>I compared iterative and recursive search in Java.</p><a class="under" href="https://github.com/AzharDayo/DSA/blob/main/DSA%20LAB/LAB_7/Search.java">Open Search.java</a></details>
+    </div></section>
+  <section class="wrap two-col section" id="academic-projects"><h2>Coursework</h2><div><p>From an Urdu command shell to a simulated network of connected devices.</p><a class="under" href="academic.html">Explore all seven projects</a><p><a class="under" href="security-lab.html#layers">Review application security by layer</a></p></div></section>
+  </main>
+  <footer class="wrap">
+    <div class="next"><div><p class="micro">Next chapter · 04</p>
+      <a href="academic.html">Academic work</a></div><a class="to-top" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-chevron-up"></use></svg></a>
+    </div>
+    <div class="track" aria-hidden="true">
+  <svg class="train" width="195" height="18" viewBox="0 0 449 29">
+    <defs><g id="coach"><path fill="#111b33" d="M0 0h120v24H0z"/><path fill="#e4775b" d="M1 14h118v4H1z"/><path stroke="#ffdf9d" stroke-width="6" stroke-dasharray="9 4" d="M6 8h110"/><path stroke="#bcece9" d="M0 0h120"/><path stroke="#061226" stroke-width="6" d="M12 23h16m64 0h16"/></g></defs>
+    <g transform="translate(448 1) scale(-1 1)">
+<path d="M0 24L7 6L18 0H79V24Z" fill="#071924"/><path d="M7 10H79M3 16H78" stroke="#ffaf5e" stroke-width="3"/><path d="M19 5H39" stroke="#89f8e1" stroke-width="6"/>
+<circle cx="4" cy="17" r="3" fill="#fff9bd"/><use href="#coach" x="82"/><use href="#coach" x="205"/><use href="#coach" x="328"/></g>
+  </svg>
+</div>
+    <nav id="chapters" aria-label="Footer"><a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="projects.html" aria-current="page">Projects</a>
+<a href="academic.html">Academic work</a>
+<a href="skills.html">Skills</a>
+<a href="security-lab.html">Security Lab</a>
+<a href="experience.html">Experience</a>
+<a href="contact.html">Contact</a></nav>
+    <div class="foot"><span>© <span id="year">2026</span> Azhar Ali</span><a href="assets/documents/Resume%28CV%29.pdf" download>Download résumé</a><div class="social">
+  <a href="https://github.com/AzharDayo" aria-label="Azhar Ali on GitHub"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-github"></use></svg></a>
+  <a href="https://www.linkedin.com/in/azhar-ali-994242330" aria-label="Azhar Ali on LinkedIn"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-linkedin"></use></svg></a>
+  <a href="mailto:azharalidayo10@gmail.com" aria-label="Email Azhar Ali"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-envelope"></use></svg></a>
+</div></div>
+  </footer>
+  <dialog id="menu" aria-labelledby="menu-title">
+    <div class="toolbar"><h2 class="micro" id="menu-title">Eight chapters</h2><button class="close" type="button" aria-label="Close dialog" data-close>×</button></div>
+    <nav aria-label="All chapters" class="chapter-links"><a href="index.html"><span>01</span>Home</a>
+<a href="about.html"><span>02</span>About</a>
+<a href="projects.html" aria-current="page"><span>03</span>Projects</a>
+<a href="academic.html"><span>04</span>Academic work</a>
+<a href="skills.html"><span>05</span>Skills</a>
+<a href="security-lab.html"><span>06</span>Security Lab</a>
+<a href="experience.html"><span>07</span>Experience</a>
+<a href="contact.html"><span>08</span>Contact</a></nav>
+    <div class="flex"><a class="button outline" href="assets/documents/Resume%28CV%29.pdf" download>Download résumé</a><div class="social">
+  <a href="https://github.com/AzharDayo" aria-label="Azhar Ali on GitHub"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-github"></use></svg></a>
+  <a href="https://www.linkedin.com/in/azhar-ali-994242330" aria-label="Azhar Ali on LinkedIn"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-linkedin"></use></svg></a>
+  <a href="mailto:azharalidayo10@gmail.com" aria-label="Email Azhar Ali"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#icon-envelope"></use></svg></a>
+</div></div>
+    <div class="preferences">
+  <button type="button" data-motion>Pause motion</button>
+  <button type="button" data-tour>Guided tour</button>
+  <button type="button" data-state>System state</button>
+  <button type="button" data-terminal>Terminal <kbd>/</kbd></button>
+</div>
+  </dialog>
+  <dialog id="terminal" aria-labelledby="term-title">
+    <div class="toolbar"><h2 class="micro" id="term-title">azhar@portfolio ~</h2><button class="close" type="button" aria-label="Close dialog" data-close>×</button></div>
+    <div class="languages" role="group" aria-label="Terminal language">
+      <button data-language="en" aria-pressed="true">English</button>
+      <button data-language="ur" lang="ur" dir="rtl" aria-pressed="false">اردو</button>
+      <button data-language="sd" lang="sd" dir="rtl" aria-pressed="false">سنڌي</button>
+    </div>
+    <div id="log" role="log" aria-label="Command history"></div>
+    <form id="command"><label for="cmd">azhar ~ $</label> <input id="cmd" dir="auto" aria-label="Terminal command" autocomplete="off" spellcheck="false" maxlength="80" autocapitalize="none" enterkeyhint="go"><button>Run</button></form>
+    <div class="shortcuts"><button data-cmd="help">help</button><button data-cmd="whoami">whoami</button><button data-cmd="projects">projects</button><button data-cmd="skills">skills</button><button data-cmd="contact">contact</button><button data-cmd="clear">clear</button></div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="toolbar"><h2 class="micro" id="guide-title">Guided tour</h2><button class="close" type="button" aria-label="Close dialog" data-close>×</button></div>
+    <div id="tour-copy" aria-live="polite"></div>
+    <div class="flex"><button class="button outline" id="prev-stop">Previous</button><button class="button" id="next-stop">Next</button></div>
+  </dialog>
+  <dialog id="state" aria-labelledby="state-title">
+    <div class="toolbar"><h2 class="micro" id="state-title">System state</h2><button class="close" type="button" aria-label="Close dialog" data-close>×</button></div>
+    <dl id="readings"></dl><p class="small">Local readings from this tab. Nothing here leaves your browser.</p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><title>Portfolio checks</title><meta charset="utf-8"></head><body>
+<pre>Running layout and demo tests locally</pre><iframe title="Test subject" height="850"></iframe><script>
+const frame=document.querySelector('iframe'),summary=document.querySelector('pre');
+const log=t=>summary.innerText+='\n'+t;
+const assert=(v,t)=>{if(!v)throw Error(t)};
+const load=async (id,w=390)=>{
+ frame.width=w;await new Promise(resolve=>{frame.onload=resolve;frame.src='../'+id+'.html'});
+ await frame.contentDocument.fonts.ready;
+ return frame.contentDocument;
+};
+const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+async function check() {
+ let total=0;
+ for(const name of ['index','about','projects','academic','skills','security-lab','experience','contact']){
+  const d=await load(name);
+  const $=s=>d.querySelector(s);
+  let issues=[];
+  for(const w of [320,375,390,430,600,768,820,900,1024,1280,1440,1920]){
+    frame.width=w;await nextFrame();
+    const root=d.documentElement;
+    if(root.scrollWidth>root.clientWidth+1)issues.push([w,root.scrollWidth-root.clientWidth,[...d.querySelectorAll('main *,footer *,header *')].filter(el=>el.getBoundingClientRect().right>root.clientWidth+2).map(el=>el.tagName+'.'+el.className).slice(0,5)]);
+    if(name==='index'){
+      const visible=el=>el&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'&&!el.closest('details:not([open]),dialog,[hidden]');
+      const box=$('.degree-line').getBoundingClientRect();
+      assert(visible($('.degree-line'))&&box.top>0&&box.bottom<=frame.clientHeight,'degree in opening viewport at '+w);
+      for(const fact of ['BS Computer Science','Sukkur IBA University','3.63/4.00','semester 6'])assert($('.degree-line').innerText.includes(fact),'visible '+fact);
+      for(const [sel,count] of [['#education .record-list article',3],['#experience article',4],['#skills dd',4],['#awards article',3],['#certificates article',4]]){
+        const items=[...d.querySelectorAll(sel)];
+        assert(items.length===count&&items.every(visible),'visible '+sel+' at '+w);
+      }
+      assert($('#education').getBoundingClientRect().top<$('#journey').getBoundingClientRect().top,'education before desk');
+    }
+    if(w>820){
+      const nav=$('header .primary').getBoundingClientRect(),tools=$('header .tools').getBoundingClientRect();
+      if(nav.right>tools.left||nav.left<$('header .brand').getBoundingClientRect().right)issues.push(['header overlap',w]);
+    }
+    if(name==='skills'){
+      const items=[...d.querySelectorAll('.satellite')].map(el=>el.getBoundingClientRect());
+      for(let j=0;j<items.length;j++)for(let k=0;k<j;k++){
+        let a=items[j],b=items[k];
+        if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2)issues.push(['label overlap',w,j,k]);
+      }
+    }
+    total++;
+  }
+  assert(d.querySelectorAll('h1').length===1,name+' heading');
+  await Promise.all([...d.images].map(img=>{img.loading='eager';return img.decode()}));
+  assert([...d.images].every(img=>img.naturalWidth>0),name+' image');
+  assert(d.querySelectorAll('footer nav a').length===8,name+' footer links');
+  $('header .menu-open').click();assert($('#menu').open,'menu open');
+  $('[data-tour]').click();assert($('#guide').open,'tour open');
+  for(let i=1;i<=8;i++)$('#next-stop').click();
+  assert(!$('#guide').open,'tour finish');
+  $('header .menu-open').click();$('[data-state]').click();assert($('#readings').innerText.includes('Viewport'),'state');
+  $('#state').close();
+  if(name==='index'){
+    $('.intro [data-terminal]').click();$('[data-cmd="help"]').click();assert($('#log').innerText.includes('experience'),'terminal help');for(const [lang,word] of [['ur','میرا نام'],['sd','منهنجو نالو'],['en','Software developer']]){
+      $('[data-language='+lang+']').click();
+      $('.shortcuts button:nth-child(2)').click();
+      assert($('#log p:last-child').textContent.includes(word),lang+' terminal');
+    }
+    $('#terminal').close();
+    $('.story [data-terminal]').click();
+    assert($('[data-language=ur]').getAttribute('aria-pressed')==='true','open in Urdu');
+    $('#terminal').close();
+    for(const pin of d.querySelectorAll('.pin'))assert(pin.href===d.querySelector('.desk-link[data-item="'+pin.dataset.item+'"]').href,'hotspot destination');
+  }
+  if(name==='projects'){
+    $('[data-patch="1"]').click();assert($('#pass-count').innerText.startsWith('3 of 3'),'patch');
+    const choose=sel=>$(sel).click();
+    $('#test-average button').click();assert($('#trial').textContent.startsWith('Result → 0'),'valid zero');
+    choose('[data-patch="0"]');assert($('#trial').textContent.includes('None'),'lost zero');
+    $('#numbers').value='';choose('#test-average button');assert($('#trial').textContent.includes('Empty'),'empty');
+    $('#numbers').value='3,,7';choose('#test-average button');assert($('#trial').textContent.includes('Use numbers'),'validation');
+    choose('[data-flow="employer"]');assert($('#flow-status').textContent.includes('No applications'),'workflow');
+    for(let i=0;i<6;i++)choose('#apply');
+    assert($('#flow-status').textContent.includes('made the shortlist'),'two views');
+    choose('#start-again');assert($('#flow li').hasAttribute('aria-current'),'portal reset');
+    for(const [square,result] of [['h2','Check.'],['g6','Stalemate'],['g8','take the queen'],['g7','Checkmate']]){
+      choose('[data-square="'+square+'"]');assert($('#verdict').textContent.includes(result),'queen to '+square);
+    }
+    const q=$('#queen');assert(q.style.transform.includes('-4px'),'queen moves');
+    choose('#rewind');assert($('#verdict').textContent.startsWith('Find a check'),'position reset');
+    $('#order').click();assert($('.thread time').innerText==='10:01','order');
+    $('.search-tree').open=true;$('#factor').value=4;$('#depth').value=3;$('#depth').dispatchEvent(new Event('input'));assert($('#pruned').value==='19'&&$('#full').value==='64','alpha beta');
+  }
+  if(name==='academic'){
+    $('#currency summary').click();assert($('#currency').open,'project notebook');
+    assert($('.draft').classList.contains('ready'),'canvas');
+    $('#wall').value=3;$('#wall').dispatchEvent(new Event('input'));
+    assert($('#bedroom').value==='15.0 m²'&&$('#study').value==='25.0 m²','partition');
+    $('[data-angle=plan]').click();assert($('[data-angle=plan]').getAttribute('aria-pressed')==='true','plan');
+    $('#restore').click();assert($('#bedroom').value==='22.5 m²'&&$('[data-angle="3d"]').getAttribute('aria-pressed')==='true','plan reset');
+  }
+  if(name==='skills'){ $('#shuffle').click();$('#reset').click();$('.satellite:nth-of-type(3)').click();assert($('#skill-name').innerText==='Python','skill selection');}
+  if(name==='security-lab'){
+    for(let i=0;i<15;i++)$('#step').click();
+    assert($('#limited').textContent==='5'&&$('#failures').textContent==='10'&&$('#policy').textContent==='Account locked','lockout');$('#restart').click();assert(!$('#step').disabled,'reset');
+  }
+  if(name==='experience') {
+    const links=[...d.querySelectorAll('.verify a')];
+    assert(links.length===10&&links.every(el=>el.getClientRects().length),'unfolded course links');
+  }
+  if(name==='skills')assert(d.querySelectorAll('#toolkit article').length===8&&!$('#toolkit details'),'visible toolkit');
+  if(name==='contact'){
+    const f=$('#contact-form');
+    assert(!f.checkValidity(),'native validation');
+    const win=frame.contentWindow;let requestCount=0;
+    win.fetch=async (url,options)=>{requestCount++;assert(url.includes('/ajax/')&&options.method==='POST','post');return {ok:true,json:async()=>({success:requestCount===2})}};
+    f.elements.name.value='Test';f.elements.email.value='test@example.com';f.elements.subject.value='Test';f.elements.message.value='سلام';
+    $('.encoding').open=true;f.elements.message.dispatchEvent(new Event('input'));
+    assert($('#encoded').textContent==='2LPZhNin2YU=','utf-8');
+    f.dispatchEvent(new Event('submit',{cancelable:true}));await nextFrame();
+    assert($('#form-status').innerText.includes('confirm')&&f.elements.message.value==='سلام','failed message retained');
+    f.dispatchEvent(new Event('submit',{cancelable:true}));await nextFrame();
+    assert($('#form-status').innerText.includes('accepted')&&f.elements.message.value===''&&requestCount===2,'provider accepted');
+  }
+  log(name+' '+(issues.length?JSON.stringify(issues):'PASS - layouts and behaviours'));
+ }
+ log('COMPLETE '+total+' widths checked.');
+}
+check().catch(e=>log('FAIL '+e.stack));
+</script></body></html>
